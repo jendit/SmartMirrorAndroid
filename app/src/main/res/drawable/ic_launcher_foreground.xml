@@ -1,0 +1,105 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="17.79"
+        android:translateY="17.65"
+        android:scaleX="0.142"
+        android:scaleY="0.142">
+        <!-- 3D Left Extrusion Wall -->
+        <path
+            android:pathData="M 124,118 L 148,104 L 168,418 L 144,428 Z"
+            android:fillColor="#7a441c"/>
+        <path
+            android:pathData="M 124,118 L 148,104 L 156,100 L 132,112 Z"
+            android:fillColor="#a46127"/>
+
+        <!-- 3D Bottom Extrusion Wall -->
+        <path
+            android:pathData="M 144,428 L 168,418 L 386,396 L 362,408 Z"
+            android:fillColor="#5a2c0c"/>
+
+        <!-- Front Frame Top Bevel -->
+        <path
+            android:pathData="M 148,104 L 386,84 L 362,114 L 174,130 Z"
+            android:fillColor="#d68f4e"/>
+
+        <!-- Front Frame Left Bevel -->
+        <path
+            android:pathData="M 148,104 L 174,130 L 190,392 L 168,418 Z"
+            android:fillColor="#a46127"/>
+
+        <!-- Front Frame Right Bevel -->
+        <path
+            android:pathData="M 386,84 L 386,396 L 362,374 L 362,114 Z"
+            android:fillColor="#80441a"/>
+
+        <!-- Front Frame Bottom Bevel -->
+        <path
+            android:pathData="M 168,418 L 190,392 L 362,374 L 386,396 Z"
+            android:fillColor="#6a350e"/>
+
+        <!-- Top Rim Edge Highlight -->
+        <path
+            android:pathData="M 124,118 L 148,104 L 386,84"
+            android:strokeColor="#fbd29c"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"/>
+
+        <!-- Mirror Glass Screen -->
+        <path
+            android:pathData="M 174,130 L 362,114 L 362,374 L 190,392 Z"
+            android:fillColor="#0f1b2d"/>
+
+        <!-- Specular Glare -->
+        <path
+            android:pathData="M 174,130 L 265,122 L 190,265 L 174,215 Z"
+            android:fillColor="#33ffffff"/>
+
+        <!-- Weather Sun -->
+        <path
+            android:pathData="M 204,154 A 6,6 0 1,1 204,166 A 6,6 0 1,1 204,154"
+            android:fillColor="#fbc02d"/>
+        <!-- Sun Rays -->
+        <path
+            android:pathData="M 204,149 L 204,152 M 204,168 L 204,171 M 197,160 L 200,160 M 208,160 L 211,160"
+            android:strokeColor="#fbc02d"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"/>
+
+        <!-- Weather Cloud -->
+        <path
+            android:pathData="M 197,185 A 4,4 0 0,1 203,180 A 5,5 0 0,1 211,182 A 3.5,3.5 0 0,1 210,188 L 196,188 A 3,3 0 0,1 197,185 Z"
+            android:fillColor="#b0bec5"/>
+
+        <!-- Departure Bus -->
+        <path
+            android:pathData="M 326,160 L 348,158 A 3,3 0 0,1 351,161 L 350,176 A 3,3 0 0,1 347,179 L 325,181 A 3,3 0 0,1 322,178 L 323,163 A 3,3 0 0,1 326,160 Z"
+            android:fillColor="#64b5f6"/>
+
+        <!-- News Stripes -->
+        <path
+            android:pathData="M 196,268 L 334,258 L 334,265 L 196,275 Z"
+            android:fillColor="#ffffff"/>
+        <path
+            android:pathData="M 196,280 L 306,272 L 306,278 L 196,286 Z"
+            android:fillColor="#78909c"/>
+        <path
+            android:pathData="M 196,293 L 342,283 L 342,290 L 196,300 Z"
+            android:fillColor="#bbdefb"/>
+        <path
+            android:pathData="M 196,304 L 286,297 L 286,303 L 196,310 Z"
+            android:fillColor="#78909c"/>
+        <path
+            android:pathData="M 196,316 L 324,307 L 324,313 L 196,322 Z"
+            android:fillColor="#eceff1"/>
+        <path
+            android:pathData="M 196,327 L 271,321 L 271,327 L 196,333 Z"
+            android:fillColor="#546e7a"/>
+        <path
+            android:pathData="M 196,339 L 331,330 L 331,336 L 196,345 Z"
+            android:fillColor="#bbdefb"/>
+    </group>
+</vector>

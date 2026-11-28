@@ -1,0 +1,265 @@
+<resources>
+    <string name="app_name">Smart Mirror</string>
+
+    <!-- Common -->
+    <string name="action_search">Search</string>
+    <string name="action_add">Add</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_save_apply">Save &amp; Apply</string>
+    <string name="action_reset_layout">Default layout</string>
+    <string name="action_reset_100">Reset to 100%</string>
+    <string name="action_move_up">↑ Move up</string>
+    <string name="action_move_down">↓ Move down</string>
+    <string name="unit_minutes_short">%1$d min</string>
+    <string name="unit_seconds_short">%1$d s</string>
+
+    <!-- Main Screen Widgets -->
+    <string name="weather_no_data">No weather data available</string>
+    <string name="news_header">News:</string>
+    <string name="news_no_data">No news available</string>
+    <string name="transit_no_departures">No departures</string>
+    <string name="transit_direction_prefix">To %1$s</string>
+    <string name="transit_line_prefix">Line %1$s</string>
+    <string name="transit_departed">departed</string>
+    <string name="transit_now">now</string>
+    <string name="transit_hours_minutes">%1$d h %2$d min</string>
+    <string name="transit_minutes">%1$d min</string>
+    <string name="transit_direction_1_default">Direction 1</string>
+    <string name="transit_direction_2_default">Direction 2</string>
+
+    <!-- WMO Weather Descriptions -->
+    <string name="wmo_clear_sky">Clear sky</string>
+    <string name="wmo_mainly_clear">Mainly clear</string>
+    <string name="wmo_partly_cloudy">Partly cloudy</string>
+    <string name="wmo_overcast">Overcast</string>
+    <string name="wmo_fog">Fog</string>
+    <string name="wmo_rime_fog">Freezing fog</string>
+    <string name="wmo_drizzle_light">Light drizzle</string>
+    <string name="wmo_drizzle_moderate">Moderate drizzle</string>
+    <string name="wmo_drizzle_dense">Dense drizzle</string>
+    <string name="wmo_freezing_drizzle">Freezing drizzle</string>
+    <string name="wmo_rain_slight">Light rain</string>
+    <string name="wmo_rain_moderate">Moderate rain</string>
+    <string name="wmo_rain_heavy">Heavy rain</string>
+    <string name="wmo_freezing_rain">Freezing rain</string>
+    <string name="wmo_snow_slight">Light snow</string>
+    <string name="wmo_snow_moderate">Moderate snow</string>
+    <string name="wmo_snow_heavy">Heavy snow</string>
+    <string name="wmo_snow_grains">Snow grains</string>
+    <string name="wmo_rain_showers_slight">Light rain showers</string>
+    <string name="wmo_rain_showers_moderate">Rain showers</string>
+    <string name="wmo_rain_showers_violent">Heavy rain showers</string>
+    <string name="wmo_snow_showers">Snow showers</string>
+    <string name="wmo_thunderstorm">Thunderstorm</string>
+    <string name="wmo_thunderstorm_hail">Thunderstorm with hail</string>
+    <string name="wmo_unknown">Unknown</string>
+
+    <!-- Config Dialog Header & Tabs -->
+    <string name="config_title">Smart Mirror – Configuration</string>
+    <string name="config_version_badge">v%1$s</string>
+    <string name="config_subtitle_first_setup">Initial setup: Choose modules, display language, location, transit stop, and news sources.</string>
+    <string name="config_subtitle_edit">Changes are applied immediately when saved.</string>
+    <string name="tab_modules">Modules</string>
+    <string name="tab_display">Display</string>
+    <string name="tab_weather">Weather</string>
+    <string name="tab_transit">Transit</string>
+    <string name="tab_news">News</string>
+
+    <!-- Enums: Languages, Units, Time Format, Themes, Orientation, Zones, Sizes, Refresh -->
+    <string name="lang_auto">System (Auto)</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_en">English</string>
+
+    <string name="temp_unit_auto">System (Auto)</string>
+    <string name="temp_unit_celsius">Celsius (°C)</string>
+    <string name="temp_unit_fahrenheit">Fahrenheit (°F)</string>
+
+    <string name="time_format_auto">Auto (Locale)</string>
+    <string name="time_format_24h">24-hour (16:30)</string>
+    <string name="time_format_12h">12-hour (4:30 PM)</string>
+
+    <string name="theme_dark">Dark (Mirror)</string>
+    <string name="theme_light">Light (Dashboard)</string>
+    <string name="theme_eink">E-Ink (Contrast)</string>
+
+    <string name="orientation_system">System (Auto)</string>
+    <string name="orientation_portrait">Portrait</string>
+    <string name="orientation_landscape">Landscape</string>
+    <string name="orientation_reverse_portrait">Portrait (180°)</string>
+    <string name="orientation_reverse_landscape">Landscape (180°)</string>
+
+    <string name="zone_top_start">Top left</string>
+    <string name="zone_top_center">Top center</string>
+    <string name="zone_top_end">Top right</string>
+    <string name="zone_middle_start">Middle left</string>
+    <string name="zone_middle_center">Center</string>
+    <string name="zone_middle_end">Middle right</string>
+    <string name="zone_bottom_start">Bottom left</string>
+    <string name="zone_bottom_center">Bottom center</string>
+    <string name="zone_bottom_end">Bottom right</string>
+
+    <string name="zone_short_top_start">TL</string>
+    <string name="zone_short_top_center">TC</string>
+    <string name="zone_short_top_end">TR</string>
+    <string name="zone_short_middle_start">ML</string>
+    <string name="zone_short_middle_center">MC</string>
+    <string name="zone_short_middle_end">MR</string>
+    <string name="zone_short_bottom_start">BL</string>
+    <string name="zone_short_bottom_center">BC</string>
+    <string name="zone_short_bottom_end">BR</string>
+
+    <string name="size_small">Small</string>
+    <string name="size_normal">Normal</string>
+    <string name="size_large">Large</string>
+
+    <string name="refresh_live">Live (Default)</string>
+    <string name="refresh_eink">E-Ink / Power Save</string>
+    <string name="refresh_custom">Custom</string>
+
+    <!-- Modules Tab -->
+    <string name="modules_section_title">Modules &amp; Zone Positioning</string>
+    <string name="modules_section_subtitle">Enable widgets and choose their position in the 3×3 screen grid as well as their relative size.</string>
+    <string name="module_clock_title">Clock &amp; Date</string>
+    <string name="module_clock_desc">Current time, weekday, and date.</string>
+    <string name="module_weather_title">Weather Forecast</string>
+    <string name="module_weather_desc_city">Current location: %1$s</string>
+    <string name="module_weather_desc_empty">No location set in the "Weather" tab yet.</string>
+    <string name="module_transit_title">Public Transit</string>
+    <string name="module_transit_desc_stop">Current stop (%1$s): %2$s</string>
+    <string name="module_transit_desc_empty">Live departure board via Transitous (worldwide) or VGN (Nuremberg area).</string>
+    <string name="module_news_title">News</string>
+    <string name="module_news_desc_source">Source: %1$s · Automatically uses full row width when neighboring zones are empty.</string>
+    <string name="module_position_label">Position: %1$s</string>
+    <string name="module_scale_label">Module font size</string>
+    <string name="module_order_label">Order in “%1$s” (%2$d of %3$d)</string>
+
+    <!-- Display Tab -->
+    <string name="display_language_title">Language &amp; Regional Formats</string>
+    <string name="display_language_subtitle">Switch the app UI language, time format, and temperature unit independently of the system settings.</string>
+    <string name="display_language_label">App language</string>
+    <string name="display_time_format_label">Time format</string>
+    <string name="display_temp_unit_label">Temperature unit</string>
+
+    <string name="display_theme_title">Color Scheme (Theme)</string>
+    <string name="display_theme_subtitle">“Dark” uses pure black (#000000) for two-way mirrors; “Light” suits bright dashboards; “E-Ink” disables grayscale fades for crisp contrast.</string>
+    <string name="display_orientation_title">Screen Orientation</string>
+    <string name="display_orientation_subtitle">Force portrait or landscape (including 180° rotation) when needed, ideal for Raspberry Pi, HDMI monitors, or fixed wall mounts.</string>
+    <string name="display_font_scale_title">Global Font &amp; Icon Scaling</string>
+    <string name="display_font_scale_subtitle">Scales all text, icons, and row heights proportionally (default: 100%).</string>
+    <string name="display_refresh_title">Refresh Rates &amp; E-Ink Optimization</string>
+    <string name="display_refresh_subtitle">Pick a quick profile or customize UI refresh and data fetch intervals separately.</string>
+    <string name="display_ui_refresh_title">Display &amp; UI Refresh Rate</string>
+    <string name="display_ui_refresh_live_desc">Synchronizes clock and transit countdown. Active: relative transit minutes “(X min)” are shown.</string>
+    <string name="display_ui_refresh_calm_desc">Calm interval (&gt; 1 min): transit shows only absolute departure times without stale minute countdowns.</string>
+    <string name="display_ui_refresh_15s">15 s (Live)</string>
+    <string name="display_animations_title">Enable Smooth Scroll Animations</string>
+    <string name="display_animations_desc">Disable for E-Ink displays so the news ticker jumps cleanly without intermediate frames.</string>
+    <string name="display_network_title">Data Fetch Intervals (Network)</string>
+    <string name="display_network_transit">Transit departures: every %1$d min</string>
+    <string name="display_network_weather">Weather forecast: every %1$d min</string>
+    <string name="display_network_news">News headlines: every %1$d min</string>
+    <string name="display_sources_title">Data Sources &amp; Licenses</string>
+    <string name="display_sources_subtitle">Source references and licenses of the integrated keyless APIs.</string>
+    <string name="display_sources_weather_label">Weather: </string>
+    <string name="display_sources_transit_label">Transit: </string>
+    <string name="display_sources_news_label">News: </string>
+    <string name="display_sources_news_value">ARD Tagesschau (tagesschau.de) · Google News RSS</string>
+    <string name="display_sources_icons_prefix">Weather icons: </string>
+    <string name="display_sources_icons_transit_prefix"> · Transit icons: </string>
+    <string name="display_sources_app_version">App version: %1$s (Build %2$d)</string>
+
+    <!-- Weather Tab -->
+    <string name="weather_count_title">Visible Forecast Steps</string>
+    <string name="weather_count_subtitle">Reduce the number of stacked forecast items for landscape displays or larger fonts (default: 5).</string>
+    <string name="weather_count_one">1 entry (Current)</string>
+    <string name="weather_count_many">%1$d entries</string>
+    <string name="weather_interval_title">Forecast Step Interval (Open-Meteo)</string>
+    <string name="weather_interval_subtitle">Choose between compact 3-hour steps (default) or hourly forecasts. Powered by Open-Meteo (no API key required).</string>
+    <string name="weather_interval_3h">Every 3 hours</string>
+    <string name="weather_interval_1h">Every 1 hour</string>
+    <string name="weather_location_title">Weather Forecast Location</string>
+    <string name="weather_location_selected">Selected: %1$s (%2$.4f, %3$.4f)</string>
+    <string name="weather_location_empty">No location selected yet. Search for your city:</string>
+    <string name="weather_location_custom">Custom</string>
+    <string name="weather_search_label">Search city / place</string>
+    <string name="weather_search_hint">e.g. Berlin, London, New York</string>
+    <string name="weather_results_label">Search results (tap to select):</string>
+    <string name="weather_coords_label">Coordinates: %1$.4f, %2$.4f</string>
+    <string name="weather_error_empty_query">Please enter a city or place name.</string>
+    <string name="weather_error_no_results">No matching locations found for “%1$s”.</string>
+    <string name="weather_error_failed">Location search failed (check network connection).</string>
+    <string name="weather_attribution_prefix">Weather data by </string>
+    <string name="weather_attribution_license"> · License: </string>
+    <string name="weather_attribution_scope"> (Non-commercial use)</string>
+
+    <!-- Transit Tab -->
+    <string name="transit_provider_title">Transit Provider</string>
+    <string name="transit_provider_subtitle">Use Transitous for worldwide GTFS stops &amp; real-time feeds, or VGN for direct Nuremberg/Franconia departures &amp; incidents.</string>
+    <string name="transit_provider_transitous">Transitous (Worldwide)</string>
+    <string name="transit_provider_vgn">VGN (Nuremberg / Franconia)</string>
+    <string name="transit_stop_title">Select Transit Stop</string>
+    <string name="transit_stop_active">Active stop: %1$s (%2$s)</string>
+    <string name="transit_stop_empty_transitous">Search worldwide stops via Transitous (MOTIS):</string>
+    <string name="transit_stop_empty_vgn">Search stops in the Nuremberg VGN network:</string>
+    <string name="transit_stop_label">Stop name</string>
+    <string name="transit_stop_hint_transitous">e.g. Berlin Hbf, London Victoria, Nürnberg Hbf</string>
+    <string name="transit_stop_hint_vgn">e.g. Hauptbahnhof, Plärrer, Maxfeld</string>
+    <string name="transit_results_label">Found stops (tap to select):</string>
+    <string name="transit_lines_title">Line Filter</string>
+    <string name="transit_lines_subtitle">Select “All lines” or restrict the display to specific lines.</string>
+    <string name="transit_lines_loading">Loading current lines at this stop…</string>
+    <string name="transit_lines_all">All lines</string>
+    <string name="transit_line_manual_label">Add line manually (optional)</string>
+    <string name="transit_line_manual_hint">e.g. 43, U2, RB30</string>
+    <string name="transit_directions_title">Displayed Directions / Destinations</string>
+    <string name="transit_directions_subtitle_vgn">Choose whether to show both directions or only one specific direction.</string>
+    <string name="transit_directions_subtitle_transitous">Choose “Auto (Top 2 destinations)” or pick specific destination headsigns to group departures.</string>
+    <string name="transit_dir_both">Show both directions</string>
+    <string name="transit_dir_one">Only direction 1 (%1$s)</string>
+    <string name="transit_dir_two">Only direction 2 (%1$s)</string>
+    <string name="transit_headsigns_auto">Auto (Top 2 destinations)</string>
+    <string name="transit_header_toggle_title">Show stop / line name in widget header</string>
+    <string name="transit_header_toggle_desc">Displays the stop name subtly next to the transit vehicle icon.</string>
+    <string name="transit_attribution_transitous">Data: Transitous (MOTIS) · OpenStreetMap · Open GTFS/GTFS-RT feeds</string>
+    <string name="transit_attribution_prefix">Transit routing: </string>
+    <string name="transit_attribution_sources_link">Transitous Sources</string>
+    <string name="transit_attribution_osm_prefix"> · Map &amp; stop data: </string>
+    <string name="transit_attribution_osm_link">© OpenStreetMap contributors</string>
+    <string name="transit_attribution_gtfs_suffix"> (ODbL) · Open GTFS/GTFS-RT feeds</string>
+    <string name="transit_attribution_vgn">Data source: VAG / VGN Nuremberg (start.vag.de)</string>
+    <string name="transit_error_empty_query">Please enter a stop name.</string>
+    <string name="transit_error_no_results">No stops found for “%1$s”.</string>
+    <string name="transit_error_failed">Stop search failed: %1$s</string>
+    <string name="network_error_generic">Network error</string>
+
+    <!-- News Tab -->
+    <string name="news_source_title">News Source</string>
+    <string name="news_source_subtitle">Choose between German Tagesschau API or international Google News RSS feeds.</string>
+    <string name="news_source_tagesschau">Tagesschau (DE)</string>
+    <string name="news_source_google_rss">Google News (RSS)</string>
+    <string name="news_layout_title">Visible Headlines &amp; Rotation</string>
+    <string name="news_layout_subtitle">Adjust the list height (e.g. 2–3 items in landscape) and auto-scroll interval.</string>
+    <string name="news_count_one">1 headline</string>
+    <string name="news_count_many">%1$d headlines</string>
+    <string name="news_rotation_static">Static (Off)</string>
+    <string name="news_google_edition_title">Edition / Language (Google News RSS)</string>
+    <string name="news_google_edition_subtitle">Select country and language for Google News headlines.</string>
+    <string name="news_google_topics_title">Topics (Google News RSS)</string>
+    <string name="news_google_topics_subtitle">Select one or more topics (or leave empty for Top Stories).</string>
+    <string name="news_tagesschau_ressorts_title">National Topics (Tagesschau)</string>
+    <string name="news_tagesschau_ressorts_subtitle">Multiple selections allowed. If neither topic nor state is selected, top headlines are loaded.</string>
+    <string name="news_tagesschau_regions_title">Regional News by State (Tagesschau)</string>
+    <string name="news_tagesschau_regions_subtitle">Can be combined freely with the topics above.</string>
+
+    <!-- Google News Topics -->
+    <string name="gnews_topic_top">Top Stories</string>
+    <string name="gnews_topic_world">World</string>
+    <string name="gnews_topic_nation">National</string>
+    <string name="gnews_topic_business">Business</string>
+    <string name="gnews_topic_technology">Technology</string>
+    <string name="gnews_topic_science">Science</string>
+    <string name="gnews_topic_sports">Sports</string>
+    <string name="gnews_topic_entertainment">Entertainment</string>
+    <string name="gnews_topic_health">Health</string>
+</resources>

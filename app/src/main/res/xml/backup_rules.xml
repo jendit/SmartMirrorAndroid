@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Preserve local Jetpack DataStore mirror configuration on backup/restore -->
+    <include domain="file" path="datastore/mirror_settings.preferences_pb" />
+</full-backup-content>

@@ -1,0 +1,33 @@
+Smart Mirror Android
+Copyright 2025-2026 jendit
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+===============================================================================
+Third-Party Assets & Icons
+===============================================================================
+
+1. Weather Icons (app/src/main/res/drawable/day_*.xml, night_*.xml,
+   cloudy.xml, overcast.xml, fog.xml, tornado.xml)
+   Source:  Dovora Interactive Weather Icon Pack (https://www.dovora.com/)
+   License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+            https://creativecommons.org/licenses/by-sa/4.0/
+
+2. Public Transit Icons (ic_subway.xml, ic_train.xml, ic_tram.xml, ic_transit.xml)
+   Source:  Google Material Icons (https://fonts.google.com/icons)
+   License: Apache License, Version 2.0
+            https://www.apache.org/licenses/LICENSE-2.0
+
+3. App Launcher Icon (ic_launcher_*.xml) & Bus Icon (bus1.xml)
+   Created with AI assistance (Google Gemini) and manually refined for this project.
+
+===============================================================================
+Third-Party Data Sources & APIs (No API Keys Required)
+===============================================================================
+
+- Weather Forecasts & Geocoding: Open-Meteo (https://open-meteo.com/)
+  License: CC BY 4.0 (Non-commercial use only for the free API tier)
+- Worldwide Public Transit: Transitous / MOTIS (https://transitous.org/sources/)
+  Map & stop data: (c) OpenStreetMap contributors (ODbL) and open GTFS/GTFS-RT feeds
+- Regional Transit (Nuremberg/Franconia): VAG / VGN PULS API (https://start.vag.de/)
+- News Feeds: ARD Tagesschau API (https://www.tagesschau.de/) and Google News RSS

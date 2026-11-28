@@ -1,0 +1,55 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="17.79"
+        android:translateY="17.65"
+        android:scaleX="0.142"
+        android:scaleY="0.142">
+        <!-- 3D Frame Silhouette with Cutout Mirror Glass (evenOdd) -->
+        <path
+            android:fillType="evenOdd"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M 124,118 L 148,104 L 386,84 L 386,396 L 362,408 L 144,428 Z M 174,130 L 362,114 L 362,374 L 190,392 Z"/>
+
+        <!-- Weather Sun & Cloud -->
+        <path
+            android:pathData="M 204,154 A 6,6 0 1,1 204,166 A 6,6 0 1,1 204,154"
+            android:fillColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M 204,148 L 204,152 M 204,168 L 204,172 M 196,160 L 200,160 M 208,160 L 212,160"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"/>
+        <path
+            android:pathData="M 197,185 A 4,4 0 0,1 203,180 A 5,5 0 0,1 211,182 A 3.5,3.5 0 0,1 210,188 L 196,188 A 3,3 0 0,1 197,185 Z"
+            android:fillColor="#CCFFFFFF"/>
+
+        <!-- Clock & Transit Bars Top-Right -->
+        <path
+            android:pathData="M 304,146 L 350,142 L 350,152 L 304,156 Z"
+            android:fillColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M 326,162 L 348,160 A 3,3 0 0,1 351,163 L 350,178 A 3,3 0 0,1 347,181 L 325,183 A 3,3 0 0,1 322,180 L 323,165 A 3,3 0 0,1 326,162 Z"
+            android:fillColor="#CCFFFFFF"/>
+
+        <!-- News Stripes -->
+        <path
+            android:pathData="M 196,268 L 334,258 L 334,266 L 196,276 Z"
+            android:fillColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M 196,282 L 306,274 L 306,280 L 196,288 Z"
+            android:fillColor="#AAFFFFFF"/>
+        <path
+            android:pathData="M 196,296 L 342,286 L 342,294 L 196,304 Z"
+            android:fillColor="#FFFFFFFF"/>
+        <path
+            android:pathData="M 196,310 L 286,303 L 286,309 L 196,316 Z"
+            android:fillColor="#AAFFFFFF"/>
+        <path
+            android:pathData="M 196,324 L 324,315 L 324,323 L 196,332 Z"
+            android:fillColor="#FFFFFFFF"/>
+    </group>
+</vector>
