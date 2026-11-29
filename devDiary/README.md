@@ -12,6 +12,8 @@ Für jeden neuen Feature-Branch bzw. größeren Entwicklungsschritt wird ein eig
 
 ## Einträge
 
+- [2026-11-29 – Google Play Store Erstveröffentlichung (`feature/play-store-release`)](./20261129_play-store-release/walkthrough.md)
+  - [Implementation Plan](./20261129_play-store-release/implementation_plan.md) · [Tasks](./20261129_play-store-release/tasks.md) · [Store Listing & Checkliste](./20261129_play-store-release/store_listing.md) · [Walkthrough](./20261129_play-store-release/walkthrough.md)
 - [2026-11-21 – Fix `ConfigDialog`-Buttons im Freeform-/Desktop-Fenster (`fix/config-dialog-bottom-buttons`)](./20261121_fix-config-dialog-bottom-buttons/walkthrough.md)
   - [Implementation Plan](./20261121_fix-config-dialog-bottom-buttons/implementation_plan.md) · [Tasks](./20261121_fix-config-dialog-bottom-buttons/tasks.md) · [Walkthrough](./20261121_fix-config-dialog-bottom-buttons/walkthrough.md)
 - [2026-11-15 – Vorbereitung auf Public Release (`feature/public-release-prep`)](./20261115_public-release-prep/walkthrough.md)

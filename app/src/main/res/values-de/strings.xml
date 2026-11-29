@@ -168,6 +168,9 @@
     <string name="display_sources_icons_prefix">Wetter-Icons: </string>
     <string name="display_sources_icons_transit_prefix"> · ÖPNV-Icons: </string>
     <string name="display_sources_app_version">App-Version: %1$s (Build %2$d)</string>
+    <string name="display_sources_project_prefix">Projekt &amp; Datenschutz: </string>
+    <string name="display_sources_privacy_link">Datenschutzerklärung</string>
+    <string name="display_sources_contact_prefix"> · Kontakt: </string>
 
     <!-- Weather Tab -->
     <string name="weather_count_title">Angezeigte Vorschau-Zeitschritte</string>
