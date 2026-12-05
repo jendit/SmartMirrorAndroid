@@ -439,6 +439,7 @@ internal fun DisplayTabContent(
                     lineHeight = 17.sp
                 )
                 IconsAttributionText()
+                ProjectPrivacyAttributionText()
                 Text(
                     text = localizedString(
                         R.string.display_sources_app_version,

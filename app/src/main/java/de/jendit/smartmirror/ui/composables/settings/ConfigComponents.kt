@@ -342,3 +342,29 @@ internal fun TransitAttributionText(isTransitous: Boolean) {
         lineHeight = 17.sp
     )
 }
+
+@Composable
+internal fun ProjectPrivacyAttributionText() {
+    val palette = LocalDialogPalette.current
+    val linkStyles = rememberAttributionLinkStyles()
+    val projectPrefix = localizedString(R.string.display_sources_project_prefix)
+    val privacyLink = localizedString(R.string.display_sources_privacy_link)
+    val contactPrefix = localizedString(R.string.display_sources_contact_prefix)
+    val annotated = remember(projectPrefix, privacyLink, contactPrefix, linkStyles) {
+        buildAnnotatedString {
+            append(projectPrefix.trimEnd())
+            append(" ")
+            appendExternalLink("GitHub (Apache 2.0)", "https://github.com/jendit/SmartMirrorAndroid", linkStyles)
+            append(" · ")
+            appendExternalLink(privacyLink, "https://github.com/jendit/SmartMirrorAndroid/blob/main/PRIVACY.md", linkStyles)
+            append(contactPrefix)
+            appendExternalLink("dev@jendit.de", "mailto:dev@jendit.de", linkStyles)
+        }
+    }
+    Text(
+        text = annotated,
+        color = palette.secondaryText,
+        fontSize = 12.sp,
+        lineHeight = 17.sp
+    )
+}

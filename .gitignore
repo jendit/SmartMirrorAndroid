@@ -10,3 +10,10 @@
 .cxx
 local.properties
 
+# Release signing & Play Console credentials (never commit!)
+*.jks
+*.keystore
+keystore.properties
+play-store-keys.json
+
+

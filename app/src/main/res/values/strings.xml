@@ -168,6 +168,9 @@
     <string name="display_sources_icons_prefix">Weather icons: </string>
     <string name="display_sources_icons_transit_prefix"> · Transit icons: </string>
     <string name="display_sources_app_version">App version: %1$s (Build %2$d)</string>
+    <string name="display_sources_project_prefix">Project &amp; Privacy: </string>
+    <string name="display_sources_privacy_link">Privacy Policy</string>
+    <string name="display_sources_contact_prefix"> · Contact: </string>
 
     <!-- Weather Tab -->
     <string name="weather_count_title">Visible Forecast Steps</string>

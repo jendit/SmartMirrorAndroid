@@ -1,7 +1,7 @@
 # Privacy Policy / Datenschutzerklärung
 
 **App:** Smart Mirror (`de.jendit.smartmirror`)  
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-29
 
 ---
 
@@ -28,7 +28,7 @@ As with any internet request, your device's IP address is technically transmitte
 - `RECEIVE_BOOT_COMPLETED`: Optional autostart on dedicated smart mirror devices after reboot.
 
 ### 5. Contact
-If you have questions about this privacy policy, please open an issue in the project repository on GitHub (`jendit`).
+If you have questions about this privacy policy or the app, please contact the developer at **dev@jendit.de** or open an issue in the public GitHub repository (`https://github.com/jendit/SmartMirrorAndroid`).
 
 ---
 
@@ -55,4 +55,4 @@ Wie bei jeder Internetverbindung wird dabei technisch bedingt deine IP-Adresse a
 - `RECEIVE_BOOT_COMPLETED`: Optionaler Autostart auf dedizierten Smart-Mirror-Geräten nach einem Neustart.
 
 ### 5. Kontakt
-Bei Fragen zum Datenschutz erstelle bitte ein Issue im zugehörigen GitHub-Repository (`jendit`).
+Bei Fragen zum Datenschutz oder zur App wende dich bitte per E-Mail an **dev@jendit.de** oder erstelle ein Issue im öffentlichen GitHub-Repository (`https://github.com/jendit/SmartMirrorAndroid`).

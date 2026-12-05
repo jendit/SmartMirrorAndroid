@@ -1,7 +1,7 @@
 # Smart Mirror – Agent & Developer Guide (`AGENTS.md`)
 
 ## Project Overview & Tech Stack
-- **Platform:** Native Android (`com.android.application`, `namespace = "de.jendit.smartmirror"`, `minSdk = 26`, `targetSdk = 35`, Kotlin `2.0.0`, JVM 11).
+- **Platform:** Native Android (`com.android.application`, `namespace = "de.jendit.smartmirror"`, `minSdk = 26`, `targetSdk = 36`, Kotlin `2.0.0`, JVM 11).
 - **Target Hardware:** 24/7 smart mirror display behind two-way mirror glass (e.g. Raspberry Pi 4 running Android 14+, auto-starting via `BootReceiver`), as well as flexible portrait/landscape dashboards, 4:3 monitors, and E-Ink displays.
 - **Architecture:** MVVM with **Jetpack Compose** (Material 3), Kotlin `StateFlow`, **Jetpack DataStore** (`datastore-preferences`), and **Retrofit2 + Gson**. Manual `ViewModelProvider.Factory` wiring in `MainActivity.kt`.
 

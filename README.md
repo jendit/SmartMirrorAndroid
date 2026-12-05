@@ -122,7 +122,7 @@ No API keys, tokens, or `local.properties` secrets are required to build or run 
 
 ### Prerequisites
 - **JDK 11–21** (OpenJDK 21 recommended)
-- **Android SDK** with **Compile SDK 35** (`minSdk = 26` / Android 8.0+, `targetSdk = 35`)
+- **Android SDK** with **Compile SDK 36** (`minSdk = 26` / Android 8.0+, `targetSdk = 36`)
 - Android Studio (Ladybug / Meerkat or newer) or Gradle CLI
 
 ### Commands

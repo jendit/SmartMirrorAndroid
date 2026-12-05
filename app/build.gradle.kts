@@ -6,21 +6,47 @@ plugins {
 
 android {
     namespace = "de.jendit.smartmirror"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "de.jendit.smartmirror"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         // Semantic Versioning (MAJOR.MINOR.PATCH); increment versionCode for every release/APK update.
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val uploadKeystorePath = System.getenv("ANDROID_UPLOAD_KEYSTORE_PATH")
+    val uploadKeystorePassword = System.getenv("ANDROID_UPLOAD_KEYSTORE_PASSWORD")
+    val uploadKeyAlias = System.getenv("ANDROID_UPLOAD_KEY_ALIAS")
+    val uploadKeyPassword = System.getenv("ANDROID_UPLOAD_KEY_PASSWORD")
+    val hasUploadSigning = !uploadKeystorePath.isNullOrBlank() &&
+        !uploadKeystorePassword.isNullOrBlank() &&
+        !uploadKeyAlias.isNullOrBlank() &&
+        !uploadKeyPassword.isNullOrBlank()
+
+    signingConfigs {
+        if (hasUploadSigning) {
+            create("upload") {
+                storeFile = file(uploadKeystorePath!!)
+                storePassword = uploadKeystorePassword
+                keyAlias = uploadKeyAlias
+                keyPassword = uploadKeyPassword
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (hasUploadSigning) {
+                signingConfig = signingConfigs.getByName("upload")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
