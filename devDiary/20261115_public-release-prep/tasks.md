@@ -1,36 +1,36 @@
-# Tasks: Vorbereitung auf Public Release (`feature/public-release-prep`)
+# Tasks: Public Release Preparation (`feature/public-release-prep`)
 
-## Phase 1: Sicherheit & Datenschutz (Blocker vor Public)
-- [x] Ehemaligen OpenWeatherMap-API-Key beim Anbieter gelöscht; Abschluss-Strategie auf neues, sauberes Public-Repository festgelegt
-- [x] Persönliche Koordinaten und lokale Haltestellendaten in `MirrorSettings.kt`, `WeatherViewModel.kt`, `VgnViewModel.kt`, `SmartMirror.kt` (`MockVgnViewModel`), `VgnDepartures.kt` (`VgnDeparturesPreview`) sowie Unit-/Compose-Tests auf neutrale Nürnberg-Defaults (`49.4521, 11.0767` / Hauptbahnhof `510` / `U1`) umgestellt
-- [x] Persönliche Dump-Dateien (`info.txt`, `VgnExample*.json`, `OpenWeatherFreeExample.json`), alte `demos/`-Medien sowie 2 betroffene `devDiary/`-Screenshots entfernt
-- [x] Lokale Benutzerpfade und private LAN-IP in `AGENTS.md`, `.idea/deploymentTargetSelector.xml` und `devDiary/` anonymisiert
+## Phase 1: Security & Privacy (Pre-Public Blockers)
+- [x] Delete former OpenWeatherMap API key with provider; set final strategy to a new, clean public repository
+- [x] Switch personal coordinates and local stop data in `MirrorSettings.kt`, `WeatherViewModel.kt`, `VgnViewModel.kt`, `SmartMirror.kt` (`MockVgnViewModel`), `VgnDepartures.kt` (`VgnDeparturesPreview`), and unit/Compose tests to neutral Nuremberg defaults (`49.4521, 11.0767` / Hauptbahnhof `510` / `U1`)
+- [x] Remove personal dump files (`info.txt`, `VgnExample*.json`, `OpenWeatherFreeExample.json`), old `demos/` media, and 2 affected `devDiary/` screenshots
+- [x] Anonymize local user paths and private LAN IP in `AGENTS.md`, `.idea/deploymentTargetSelector.xml`, and `devDiary/`
 
-## Phase 2: Lizenz, Rechtliches & Play-Store-Grundlage
-- [x] **Apache License 2.0** ausgewählt und `LICENSE` im Projekt-Root angelegt (`Copyright 2025-2026 jendit`)
-- [x] Herkunft/Lizenz aller Icon-Assets geprüft und in `NOTICE` sowie im `ConfigDialog` (`IconsAttributionText`: Dovora Interactive CC BY-SA 4.0 + Material Icons Apache 2.0) dokumentiert
-- [x] `PRIVACY.md` (EN/DE) für GitHub und geplante kostenlose/werbefreie Google-Play-Store-Veröffentlichung angelegt
-- [x] `User-Agent`-URL (`TransitousRepository.kt`: `https://github.com/jendit/SmartMirrorAndroid`) gegen den finalen Public-GitHub-Repository-Namen bestätigt (Umbenennung Alt-Repo → Archiv & Neuanlage Public-Repo erfolgt erst ganz zum Abschluss)
+## Phase 2: License, Legal & Play Store Foundation
+- [x] Choose **Apache License 2.0** and add `LICENSE` at repo root (`Copyright 2025-2026 jendit`)
+- [x] Audit origin/license of all icon assets and document them in `NOTICE` and inside `ConfigDialog` (`IconsAttributionText`: Dovora Interactive CC BY-SA 4.0 + Material Icons Apache 2.0)
+- [x] Create bilingual `PRIVACY.md` (EN/DE) for GitHub and the planned free/ad-free Google Play Store release
+- [x] Confirm `User-Agent` URL (`TransitousRepository.kt`: `https://github.com/jendit/SmartMirrorAndroid`) against the final public GitHub repository name (renaming old repo → archive & creating the new public repo happens at the very end)
 
-## Phase 3: `README.md` & Projektdokumentation (inkl. Hardware-Aufbau)
-- [x] Ausführliche englische Root-`README.md` verfasst (Projektüberblick, Features, 7 App-Screenshots in `docs/images/`, Bedienung & Shortcuts, AI-Assisted-Development-Abschnitt)
-- [x] Strukturierte Nachbau-Anleitung zur **physischen Umsetzung des Smart Mirrors** in `README.md` angelegt (Two-Way-Mirror-Glas, Display/Rahmen, Raspberry Pi 4, LineageOS/KonstaKANG, `BootReceiver`/Android-14+-Hinweise, ADB + `droidVNC-NG`/Remmina)
-- [x] Build-/Test-Anleitung sowie Datenquellen-Attribution & Nutzungsbedingungen (Open-Meteo CC BY 4.0 *non-commercial*, Transitous/OSM ODbL, VGN, Tagesschau, Google News RSS, Icons) in `README.md` dokumentiert
-- [x] Persönlichen Abriss der Entstehungsgeschichte (inkl. Link zum 2017er Blog-Post) sowie 6 EXIF-bereinigte Hardware-Fotos des realen Smart Mirrors in `docs/images/` & `README.md` ergänzt
+## Phase 3: `README.md` & Project Documentation (Including Hardware Build)
+- [x] Write detailed English root `README.md` (project overview, features, 7 app screenshots in `docs/images/`, controls & shortcuts, AI-Assisted Development section)
+- [x] Add structured build guide for the **physical Smart Mirror hardware** in `README.md` (two-way mirror glass, display/frame, Raspberry Pi 4, LineageOS/KonstaKANG, `BootReceiver`/Android 14+ notes, ADB + `droidVNC-NG`/Remmina)
+- [x] Document build/test instructions plus data source attribution & terms (Open-Meteo CC BY 4.0 *non-commercial*, Transitous/OSM ODbL, VGN, Tagesschau, Google News RSS, icons) in `README.md`
+- [x] Add brief project history (including link to the 2017 blog post) and 6 EXIF-stripped hardware photos of the real smart mirror in `docs/images/` & `README.md`
 
-## Phase 4: Repository-Struktur & Datei-Hygiene
-- [x] `readme.md` sowie 6 rohe API-Beispiel-JSONs/-XMLs aus `app/src/main/java/` entfernt
-- [x] `.idea/` (14 Dateien) aus dem Git-Tracking entfernt (`git rm -r --cached .idea`) und `/.idea/` + `.kotlin/` in `.gitignore` ergänzt
-- [x] Template-Tests (`ExampleUnitTest.kt`, `ExampleInstrumentedTest.kt`) entfernt, `WeatherIconMapper.kt` um Tag-/Nacht-Icons (`day_snow`/`night_snow`, `day_sleet`/`night_sleet`, `day_rain_thunder`/`night_rain_thunder`, `overcast`, `fog`) erweitert und 12 ungenutzte Drawables (`bus2.xml`, `bus3.xml` + ungenutzte Wetter-SVGs) entfernt
-- [x] `.github/workflows/ci.yml` (GitHub Actions: JDK 21 + Gradle Cache, `testDebugUnitTest`, `assembleDebug`, `compileDebugAndroidTestKotlin`) hinzugefügt
+## Phase 4: Repository Structure & File Hygiene
+- [x] Remove `readme.md` and 6 raw API sample JSONs/XMLs from `app/src/main/java/`
+- [x] Remove `.idea/` (14 files) from Git tracking (`git rm -r --cached .idea`) and add `/.idea/` + `.kotlin/` to `.gitignore`
+- [x] Remove template tests (`ExampleUnitTest.kt`, `ExampleInstrumentedTest.kt`), expand `WeatherIconMapper.kt` with day/night icons (`day_snow`/`night_snow`, `day_sleet`/`night_sleet`, `day_rain_thunder`/`night_rain_thunder`, `overcast`, `fog`), and delete 12 unused drawables (`bus2.xml`, `bus3.xml` + unused weather SVGs)
+- [x] Add `.github/workflows/ci.yml` (GitHub Actions: JDK 21 + Gradle cache, `testDebugUnitTest`, `assembleDebug`, `compileDebugAndroidTestKotlin`)
 
-## Phase 5: Code, Architektur & Release-Readiness
-- [x] `ConfigDialog.kt` (2.312 Zeilen) in modulare Tab- & UI-Komponenten-Dateien aufgeteilt (`ConfigDialog.kt`, `ConfigComponents.kt`, `ModulesTab.kt`, `DisplayTab.kt`, `WeatherTab.kt`, `TransitTab.kt`, `NewsTab.kt`)
-- [x] ProGuard-/R8-Keep-Regeln (`app/proguard-rules.pro`) für alle Retrofit/Gson-DTOs ergänzt, `isMinifyEnabled = true` + `isShrinkResources = true` aktiviert und Release-Build (`assembleRelease`) verifiziert
-- [x] Zentralen `OkHttpClient` (`NetworkClient.sharedOkHttpClient` mit 15 s / 30 s Timeouts) für alle Repositories eingeführt, `VgnRepository`-Datums-Parsing mit `runCatching` abgesichert und `Log.d` über `debugLog()` auf `BuildConfig.DEBUG` begrenzt
-- [x] `backup_rules.xml` / `data_extraction_rules.xml` auf DataStore (`datastore/mirror_settings.preferences_pb`) abgestimmt und `minSdk` auf `26` (Android 8.0+) abgesenkt (`README.md` & `AGENTS.md` aktualisiert)
-- [x] Abschließende Verifikation durchgeführt (`testDebugUnitTest`, `assembleDebug`, `assembleRelease` / 1,7 MB R8-APK, Live-ADB-Check auf **ASUS Googlebook 14** + physischem **Smart Mirror Raspberry Pi 4** inkl. Ersteinrichtungs-Dialog, Open-Meteo mit neuem `overcast`-Icon & Tagesschau) und `walkthrough.md` abgeschlossen
-- [x] Finale Veröffentlichung: Altes privates Repo auf GitHub in `SmartMirrorAndroid-archive` umbenannt, neues Public-Repo `SmartMirrorAndroid` angelegt und sauberen Initial-Commit (`v1.2.0`, `versionCode = 4`) auf `main` gepusht
+## Phase 5: Code, Architecture & Release Readiness
+- [x] Split `ConfigDialog.kt` (2,312 lines) into modular tab & UI component files (`ConfigDialog.kt`, `ConfigComponents.kt`, `ModulesTab.kt`, `DisplayTab.kt`, `WeatherTab.kt`, `TransitTab.kt`, `NewsTab.kt`)
+- [x] Add ProGuard/R8 keep rules (`app/proguard-rules.pro`) for all Retrofit/Gson DTOs, enable `isMinifyEnabled = true` + `isShrinkResources = true`, and verify `assembleRelease`
+- [x] Introduce shared `OkHttpClient` (`NetworkClient.sharedOkHttpClient` with 15 s / 30 s timeouts) across all repositories, guard `VgnRepository` date parsing with `runCatching`, and restrict `Log.d` to `BuildConfig.DEBUG` via `debugLog()`
+- [x] Align `backup_rules.xml` / `data_extraction_rules.xml` with DataStore (`datastore/mirror_settings.preferences_pb`) and lower `minSdk` to `26` (Android 8.0+) (updated `README.md` & `AGENTS.md`)
+- [x] Complete final verification (`testDebugUnitTest`, `assembleDebug`, `assembleRelease` / 1.7 MB R8 APK, live ADB check on **ASUS Googlebook 14** + physical **Smart Mirror Raspberry Pi 4** including first-launch dialog, Open-Meteo with new `overcast` icon & Tagesschau) and finalize `walkthrough.md`
+- [x] Final publication: rename old private repo on GitHub to `SmartMirrorAndroid-archive`, create new public repo `SmartMirrorAndroid`, and push clean initial commit (`v1.2.0`, `versionCode = 4`) to `main`
 
-## Ausblick (nach Public Release / Google Play Store)
-- [ ] Sobald die App im Google Play Store live ist: Play-Store-Badge/Link in `README.md` ergänzen, damit Nutzer die App direkt installieren können, ohne sie selbst bauen zu müssen.
+## Outlook (After Public Release / Google Play Store)
+- [ ] Once the app is live on the Google Play Store: add a Play Store badge/link to `README.md` so users can install the app directly without building it themselves.

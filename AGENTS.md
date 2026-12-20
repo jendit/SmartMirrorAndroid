@@ -43,6 +43,7 @@
     `flatpak run org.remmina.Remmina -c ~/.var/app/org.remmina.Remmina/data/remmina/smartmirror.remmina`
 
 ## Development Diary (`devDiary/`) – Mandatory Workflow Rule
-- Always maintain the project's development diary in `devDiary/` (also defined in `.agents/rules/dev-diary.md`):
+- Always maintain the project's development diary in `devDiary/` (**strictly in English**):
   - For each new feature branch or milestone, create a subfolder `devDiary/YYYYMMDD_<name>/` (or update the existing folder when continuing work on that branch) and add it to `devDiary/README.md`.
-  - Persist and update the feature's Markdown development documents (`implementation_plan.md`, `tasks.md`, `walkthrough.md`, plus any embedded screenshots using relative repo links) inside that folder before wrapping up work.
+  - Write all dev diary documents (`implementation_plan.md`, `tasks.md`, `walkthrough.md`, and `devDiary/README.md` entries) strictly in **English** so the public open-source repository stays consistent. Only verbatim localized copy (e.g., `de-DE` Play Store listing text inside fenced blocks) may remain in another language.
+  - Persist and update the feature's Markdown development documents (plus any embedded screenshots using relative repo links) inside that folder before wrapping up work.

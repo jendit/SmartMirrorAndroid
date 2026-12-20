@@ -1,49 +1,49 @@
-# Walkthrough: Universelle Lokalisierung & API-Erweiterung (`feature/universal-localization`)
+# Walkthrough: Universal Localization & API Expansion (`feature/universal-localization`)
 
-## Zusammenfassung der Änderungen
+## Summary of Changes
 
-Die App wurde auf internationale Nutzbarkeit, Live-Sprachumschaltung (EN/DE) sowie API-Key-freie und weltweit verfügbare Datenquellen umgestellt:
+The app was upgraded for international usability, live language switching (EN/DE), and keyless, globally available data sources:
 
-1. **Lokalisierung & regionale Formate:**
-   - Vollständige String-Ressourcen in `app/src/main/res/values/strings.xml` (EN Default) und `app/src/main/res/values-de/strings.xml` (DE).
-   - `LocalizationUtils.kt` stellt `LocalAppResources`, `LocalAppLanguage`, `rememberLocalizedResources` (über `createConfigurationContext` für sofortige UI-Umschaltung ohne Neustart) sowie lokalisierte Datums-/Zeit- (`AUTO`, `HOUR_24`, `HOUR_12`) und Temperaturformatierung (`AUTO`, `CELSIUS`, `FAHRENHEIT`) bereit. `TemperatureUnit.AUTO` erkennt dabei die Android-14+-Regionalpräferenz über die Unicode-Locale-Extension `-u-mu-*` (`celsius` / `fahrenhe`) mit Fallback auf das Systemland (z. B. `US` → °F, `DE` → °C).
-   - `MirrorSettings` erweitert um `appLanguage`, `temperatureUnit`, `timeFormatMode`, `weatherForecastInterval`, `transitProvider`, `transitStopId`, `transitStopName`, `transitSelectedLines`, `transitSelectedHeadsigns`, `newsSource`, `googleNewsEdition` und `googleNewsTopics`.
-   - Abwärtskompatible DataStore-Migration in `SettingsRepository.kt`: Bestehende Setups mit `VGN_STOP_ID` bleiben automatisch bei `TransitProvider.VGN`.
+1. **Localization & Regional Formats:**
+   - Complete string resources in `app/src/main/res/values/strings.xml` (EN default) and `app/src/main/res/values-de/strings.xml` (DE).
+   - `LocalizationUtils.kt` provides `LocalAppResources`, `LocalAppLanguage`, `rememberLocalizedResources` (via `createConfigurationContext` for instant UI switching without restart), plus localized date/time (`AUTO`, `HOUR_24`, `HOUR_12`) and temperature formatting (`AUTO`, `CELSIUS`, `FAHRENHEIT`). `TemperatureUnit.AUTO` detects the Android 14+ regional preference via the Unicode locale extension `-u-mu-*` (`celsius` / `fahrenhe`), falling back to system country (e.g., `US` → °F, `DE` → °C).
+   - Extended `MirrorSettings` with `appLanguage`, `temperatureUnit`, `timeFormatMode`, `weatherForecastInterval`, `transitProvider`, `transitStopId`, `transitStopName`, `transitSelectedLines`, `transitSelectedHeadsigns`, `newsSource`, `googleNewsEdition`, and `googleNewsTopics`.
+   - Backward-compatible DataStore migration in `SettingsRepository.kt`: existing setups with `VGN_STOP_ID` stay automatically on `TransitProvider.VGN`.
 
-2. **Wetter (Open-Meteo ohne API-Key):**
-   - `WeatherRepository.kt` und `WeatherApiResponse.kt` nutzen jetzt `api.open-meteo.com/v1/forecast` (stündliche Vorhersagen inklusive `weather_code`, `is_day`, `precipitation_probability`) sowie `geocoding-api.open-meteo.com/v1/search`.
-   - `OPEN_WEATHER_API_KEY` wurde vollständig aus `app/build.gradle.kts`, `MirrorSettings` und `ConfigDialog` entfernt.
-   - `WeatherIconMapper.kt` bildet WMO-Wettercodes + `is_day` auf bestehende Icons und lokalisierte String-Ressourcen ab; `WeatherViewModel` unterstützt 3h- und 1h-Vorhersageintervalle (`WeatherForecastInterval`).
-   - Im Wetter-Tab sowie gebündelt im Darstellungs-Tab weist `ConfigDialog` prominent auf die **Open-Meteo**-Datenquelle und die **CC BY 4.0**-Lizenz (klickbare Links auf `open-meteo.com` und `creativecommons.org/licenses/by/4.0/`) hin.
+2. **Weather (Keyless Open-Meteo):**
+   - `WeatherRepository.kt` and `WeatherApiResponse.kt` now use `api.open-meteo.com/v1/forecast` (hourly forecast including `weather_code`, `is_day`, `precipitation_probability`) and `geocoding-api.open-meteo.com/v1/search`.
+   - Completely removed `OPEN_WEATHER_API_KEY` from `app/build.gradle.kts`, `MirrorSettings`, and `ConfigDialog`.
+   - `WeatherIconMapper.kt` maps WMO weather codes + `is_day` to existing icons and localized strings; `WeatherViewModel` supports 3h and 1h forecast intervals (`WeatherForecastInterval`).
+   - Inside both the Weather tab and consolidated Display tab, `ConfigDialog` clearly credits **Open-Meteo** under **CC BY 4.0** (clickable links to `open-meteo.com` and `creativecommons.org/licenses/by/4.0/`).
 
-3. **ÖPNV (`api.transitous.org` + VGN parallel):**
-   - `TransitousRepository.kt` integriert das weltweite MOTIS-/GTFS-RT-Routing (`api.transitous.org/api/v1/geocode` und `/api/v1/stoptimes`) mit eigenem `User-Agent` (`SmartMirrorAndroid/${BuildConfig.VERSION_NAME}`) und lokaler Zeitumrechnung der UTC-ISO-Zeitstempel.
-   - `VgnRepository` bleibt parallel für Nürnberg/Franken (inklusive VGN-Störungsmeldungen) auswählbar.
-   - `VgnViewModel` und `VgnDepartures.kt` unterstützen Linien- sowie Ziel-/Richtungsfilter (`selectedHeadsigns`, automatische Top-2-Gruppierung pro Richtung bei Transitous). Im Transit-Tab (direkt unter der Provider-Auswahl) sowie gebündelt im Darstellungs-Tab zeigt `ConfigDialog` klickbare Attribution-Links auf **`https://transitous.org/sources/`**, **`© OpenStreetMap contributors` (ODbL)** und die offenen GTFS-/GTFS-RT-Feeds, sodass der Hauptbildschirm frei bleibt.
+3. **Transit (`api.transitous.org` + VGN side by side):**
+   - `TransitousRepository.kt` integrates worldwide MOTIS/GTFS-RT routing (`api.transitous.org/api/v1/geocode` and `/api/v1/stoptimes`) with a dedicated `User-Agent` (`SmartMirrorAndroid/${BuildConfig.VERSION_NAME}`) and local timezone conversion for UTC ISO timestamps.
+   - `VgnRepository` remains selectable in parallel for Nuremberg/Franconia (including VGN service alerts).
+   - `VgnViewModel` and `VgnDepartures.kt` support line and destination/direction filtering (`selectedHeadsigns`, automatic top-2 direction grouping for Transitous). In the Transit tab (directly below provider selection) and consolidated in the Display tab, `ConfigDialog` renders clickable attribution links to **`https://transitous.org/sources/`**, **`© OpenStreetMap contributors` (ODbL)**, and open GTFS/GTFS-RT feeds so the main screen remains unobstructed.
 
 4. **News (Tagesschau + Google News RSS):**
-   - `GoogleNewsRssParser.kt` und `NewsRepository.kt` ergänzen Tagesschau um weltweite Google-News-RSS-Feeds mit auswählbaren Länderausgaben (`GoogleNewsEdition`: DE, AT, CH, US, GB, CA, AU, FR, ES, IT) und Themen (`GoogleNewsTopic`).
-   - Suffixe im Format `" – Publisher"` werden sauber vom Titel getrennt und als Quelle + Zeitstempel in der Unterzeile dargestellt.
-   - `News.kt` & `NewsItem.kt` rendern Google-News-RSS-Schlagzeilen über `WidgetDisplayStyle.newsSource` mit `FontWeight.Normal` (`15sp` / `19sp` Zeilenhöhe) und **2-zeiligem Umbruch** (`maxLines = 2`), kompakter einzeiliger Quellenzeile und `66dp` Elementhöhe (`Tagesschau` behält fett + 1 Zeile + 2-zeiligen Anreißertext).
+   - `GoogleNewsRssParser.kt` and `NewsRepository.kt` complement Tagesschau with worldwide Google News RSS feeds supporting selectable country editions (`GoogleNewsEdition`: DE, AT, CH, US, GB, CA, AU, FR, ES, IT) and topics (`GoogleNewsTopic`).
+   - Trailing `" – Publisher"` suffixes are cleanly stripped from titles and shown as source + timestamp in the subtitle line.
+   - `News.kt` & `NewsItem.kt` render Google News RSS headlines via `WidgetDisplayStyle.newsSource` with `FontWeight.Normal` (`15sp` / `19sp` line height), **2-line wrapping** (`maxLines = 2`), a compact single-line source row, and `66dp` item height (`Tagesschau` retains bold + 1 line + 2-line teaser).
 
-5. **Semantische Versionierung (`1.1.0` / `versionCode = 2`):**
-   - `app/build.gradle.kts` erhöht `versionCode` auf `2` und führt SemVer mit `versionName = "1.1.0"` ein.
-   - `TransitousRepository.kt` (OkHttp-Interceptor) und `NewsRepository.kt` nutzen `BuildConfig.VERSION_NAME` dynamisch für ihre `User-Agent`-Header.
-   - `ConfigDialog.kt` zeigt die aktuelle Version als kompaktes Badge (`v1.1.0`) direkt im Dialog-Header sowie mit Build-Nummer (`App version: 1.1.0 (Build 2)`) unter *Datenquellen & Lizenzen* im Darstellungs-Tab.
+5. **Semantic Versioning (`1.1.0` / `versionCode = 2`):**
+   - `app/build.gradle.kts` bumps `versionCode` to `2` and introduces SemVer with `versionName = "1.1.0"`.
+   - `TransitousRepository.kt` (OkHttp interceptor) and `NewsRepository.kt` use `BuildConfig.VERSION_NAME` dynamically in their `User-Agent` headers.
+   - `ConfigDialog.kt` displays the current version as a compact badge (`v1.1.0`) directly in the dialog header and with build number (`App version: 1.1.0 (Build 2)`) under *Data Sources & Licenses* in the Display tab.
 
-## Verifikation
+## Verification
 
 - **Unit Tests (`./gradlew testDebugUnitTest`):**
-  - 37/37 Unit-Tests erfolgreich (`0` Fehler, `0` übersprungen), u. a.:
-    - `UniversalProvidersAndLocalizationTest` (8 Tests: Open-Meteo WMO-Codes & Intervall-Filterung, Transitous Stop- & Stoptime-JSON + Headsign-Gruppierung + `User-Agent`-Header-Prüfung, Google News RSS XML-Parsing & Themen-URLs, Temperatur-/`AUTO`-Erkennung & Zeitformatierung)
-    - `SettingsViewModelAndSerializationTest` (5 Tests inkl. Legacy-VGN-Migration)
-    - `WeatherViewModelTest` (3 Tests), `VgnViewModelTest` (2 Tests), `NewsViewModelTest` (4 Tests), `DateTimeViewModelTest` (2 Tests), `VgnAndWeatherHelpersTest` (12 Tests), `ExampleUnitTest` (1 Test)
-- **Debug APK (`./gradlew assembleDebug`):** Erfolgreich gebaut.
-- **Instrumentierte UI-Tests (`./gradlew connectedDebugAndroidTest` auf `SmartMirror_Portrait(AVD) - 15`):**
-  - 14/14 Compose-UI-Tests erfolgreich (`0` Fehler, `0` übersprungen), inklusive Live-Sprachumschaltung (`EN` ↔ `DE`), Temperatureinheit (`AUTO` / `°C` ↔ `°F`), Transit-Provider (`VGN` ↔ `Transitous`), News-Quelle (`Tagesschau` ↔ `Google News RSS`), 3×3-Grid, Widget Pointer Shield, E-Ink-Modus sowie inhaltlicher & Link-Verifikation (`Open-Meteo.com`, `CC BY 4.0`, `transitous.org/sources/`, `© OpenStreetMap`, `ODbL`, `VAG / VGN`) in EN/DE inklusive sauberem Hauptbildschirm ohne Hinweise.
-- **Hardware-Deployment & Emulator-Optimierung:** Debug-APK (`1.1.0`, Build `2`) auf dem physischen Smart Mirror (`Pi 4`, `<MIRROR_LAN_IP>:5555`) installiert und via Remmina (`droidVNC-NG`) verifiziert; lokale AVD-Konfigurationen (`SmartMirror_Portrait`, `SmartMirror_Landscape`, `SmartMirror_Pixel10Pro`) für flüssigeres Rendering angepasst (`hw.ramSize=2048`, `hw.gpu.mode=host`).
+  - 37/37 unit tests passed (`0` failed, `0` skipped), including:
+    - `UniversalProvidersAndLocalizationTest` (8 tests: Open-Meteo WMO codes & interval filtering, Transitous stop/stoptime JSON + headsign grouping + `User-Agent` header check, Google News RSS XML parsing & topic URLs, temperature/`AUTO` detection & time formatting)
+    - `SettingsViewModelAndSerializationTest` (5 tests including legacy VGN migration)
+    - `WeatherViewModelTest` (3 tests), `VgnViewModelTest` (2 tests), `NewsViewModelTest` (4 tests), `DateTimeViewModelTest` (2 tests), `VgnAndWeatherHelpersTest` (12 tests), `ExampleUnitTest` (1 test)
+- **Debug APK (`./gradlew assembleDebug`):** Built successfully.
+- **Instrumented UI Tests (`./gradlew connectedDebugAndroidTest` on `SmartMirror_Portrait(AVD) - 15`):**
+  - 14/14 Compose UI tests passed (`0` failed, `0` skipped), including live language switching (`EN` ↔ `DE`), temperature unit (`AUTO` / `°C` ↔ `°F`), transit provider (`VGN` ↔ `Transitous`), news source (`Tagesschau` ↔ `Google News RSS`), 3×3 grid, widget pointer shield, E-Ink mode, plus content & link verification (`Open-Meteo.com`, `CC BY 4.0`, `transitous.org/sources/`, `© OpenStreetMap`, `ODbL`, `VAG / VGN`) in EN/DE with a clean main mirror screen.
+- **Hardware Deployment & Emulator Tuning:** Debug APK (`1.1.0`, Build `2`) installed on the physical Smart Mirror (`Pi 4`, `<MIRROR_LAN_IP>:5555`) and verified via Remmina (`droidVNC-NG`); local AVD configs (`SmartMirror_Portrait`, `SmartMirror_Landscape`, `SmartMirror_Pixel10Pro`) tuned for smoother rendering (`hw.ramSize=2048`, `hw.gpu.mode=host`).
 
-## Emulator-Screenshots (`SmartMirror_Portrait`)
+## Emulator Screenshots (`SmartMirror_Portrait`)
 
 | Initial Setup (EN) | Display Tab (Language & Units) |
 | --- | --- |

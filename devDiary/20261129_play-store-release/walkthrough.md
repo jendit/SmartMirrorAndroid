@@ -1,45 +1,45 @@
-# Walkthrough – Google Play Store Erstveröffentlichung (`v1.2.1`)
+# Walkthrough – Google Play Store Initial Release (`v1.2.1`)
 
-## Zusammenfassung der Änderungen
+## Summary of Changes
 
-Auf dem Branch `feature/play-store-release` wurde **Smart Mirror** (`de.jendit.smartmirror`) technisch, rechtlich und grafisch für die erste Veröffentlichung im **Google Play Store** (`versionCode = 5`, `versionName = "1.2.1"`) vorbereitet:
+On branch `feature/play-store-release`, **Smart Mirror** (`de.jendit.smartmirror`) was prepared technically, legally, and visually for its initial **Google Play Store** release (`versionCode = 5`, `versionName = "1.2.1"`):
 
-### 1. Android 16 (`targetSdk = 36`) & Versionierung
-- Android SDK `platforms;android-36` und `build-tools;36.0.0` installiert.
-- `app/build.gradle.kts` auf `compileSdk = 36`, `targetSdk = 36`, `versionCode = 5`, `versionName = "1.2.1"` aktualisiert (`minSdk = 26` / Android 8.0+ bleibt vollständig erhalten).
-- `README.md` und `AGENTS.md` entsprechend nachgezogen.
+### 1. Android 16 (`targetSdk = 36`) & Versioning
+- Installed Android SDK `platforms;android-36` and `build-tools;36.0.0`.
+- Updated `app/build.gradle.kts` to `compileSdk = 36`, `targetSdk = 36`, `versionCode = 5`, `versionName = "1.2.1"` (preserving `minSdk = 26` / Android 8.0+).
+- Updated `README.md` and `AGENTS.md` accordingly.
 
-### 2. Upload-Signing & Play-Protect-Härtung
-- `.gitignore` um `*.jks`, `*.keystore`, `keystore.properties` und `play-store-keys.json` erweitert.
-- `signingConfigs.create("upload")` in `app/build.gradle.kts` integriert: lädt Keystore-Pfad, Passwörter und Alias ausschließlich aus Umgebungsvariablen (`ANDROID_UPLOAD_KEYSTORE_PATH`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD`) mit aktiviertem V1/V2/V3-Signing. Sind die Variablen nicht gesetzt (z. B. in GitHub Actions oder bei Open-Source-Mitwirkenden), bleibt der Build ohne Keystore vollständig lauffähig.
-- `android:usesCleartextTraffic="false"` explizit in `app/src/main/AndroidManifest.xml` gesetzt.
+### 2. Upload Signing & Play Protect Hardening
+- Added `*.jks`, `*.keystore`, `keystore.properties`, and `play-store-keys.json` to `.gitignore`.
+- Integrated `signingConfigs.create("upload")` in `app/build.gradle.kts`: loads keystore path, passwords, and alias strictly from environment variables (`ANDROID_UPLOAD_KEYSTORE_PATH`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD`) with V1/V2/V3 signing enabled. When unset (e.g., in GitHub Actions or for open-source contributors), the build still succeeds without a keystore.
+- Explicitly set `android:usesCleartextTraffic="false"` in `app/src/main/AndroidManifest.xml`.
 
-### 3. Datenschutz, Kontakt & In-App-Transparenz
-- `PRIVACY.md` (EN & DE) auf `2026-11-29` aktualisiert und die zentrale Entwickler-Kontaktadresse **`dev@jendit.de`** sowie die GitHub-URL ergänzt.
-- In `ConfigDialog → Display` (`DisplaySourcesAttributionCard`) eine neue klickbare Zeile (`ProjectPrivacyAttributionText`) mit Links zu **GitHub (Apache 2.0)**, **Privacy Policy / Datenschutzerklärung** und **`dev@jendit.de`** ergänzt (DE & EN), während die Haupt-Spiegeloberfläche komplett unverändert frei bleibt.
+### 3. Privacy, Contact & In-App Transparency
+- Updated `PRIVACY.md` (EN & DE) to `2026-11-29` and added the central developer contact email **`dev@jendit.de`** plus the GitHub URL.
+- Added a clickable row (`ProjectPrivacyAttributionText`) in `ConfigDialog → Display` (`DisplaySourcesAttributionCard`) linking to **GitHub (Apache 2.0)**, **Privacy Policy**, and **`dev@jendit.de`** (DE & EN), keeping the main mirror surface completely clean.
 
-### 4. Store-Assets & Play-Console-Unterlagen
-- **Feature Graphic (`1024 × 500 px`, PNG, 580 KB):** Neu erstellt unter `docs/store/feature_graphic.png` im Stil des App-Icons (`docs/images/app_icon.png`):
+### 4. Store Assets & Play Console Materials
+- **Feature Graphic (`1024 × 500 px`, PNG, 580 KB):** Created at `docs/store/feature_graphic.png` matching the app icon style (`docs/images/app_icon.png`):
 
 ![Smart Mirror Play Store Feature Graphic](../../docs/store/feature_graphic.png)
 
-- **Store-Texte & Play-Console-Checkliste:** Komplett in Deutsch (`de-DE`) und Englisch (`en-US`) inkl. Release Notes und Formular-Checkliste (Data Safety, IARC, News-Policy, EU-DSA „Kein Händler“) in [`store_listing.md`](./store_listing.md) hinterlegt.
+- **Store copy & Play Console checklist:** Stored completely in German (`de-DE`) and English (`en-US`) including release notes and form checklist (Data Safety, IARC, News policy, EU-DSA "Non-trader") in [`store_listing.md`](./store_listing.md).
 
 ---
 
-## Verifikation
+## Verification
 
-- **Unit-Tests (`clean testDebugUnitTest` mit API 36):** `BUILD SUCCESSFUL` (alle 27 Tasks grün).
-- **R8-Release-Bundle (`bundleRelease` mit API 36, `lintVitalRelease`, `isMinifyEnabled = true`, `isShrinkResources = true`):** `BUILD SUCCESSFUL` (50 Tasks grün).
-  - Erzeugtes Bundle: `app/build/outputs/bundle/release/app-release.aab` (**3,7 MB**)
-  - Erzeugte R8-Mapping-Datei: `app/build/outputs/mapping/release/mapping.txt` (**30 MB**)
-- **Feature Graphic:** `1024 × 500 px`, 8-Bit RGB PNG, visuell geprüft (keine abgeschnittenen Ränder oder Typo-Fehler).
+- **Unit tests (`clean testDebugUnitTest` with API 36):** `BUILD SUCCESSFUL` (all 27 tasks green).
+- **R8 release bundle (`bundleRelease` with API 36, `lintVitalRelease`, `isMinifyEnabled = true`, `isShrinkResources = true`):** `BUILD SUCCESSFUL` (50 tasks green).
+  - Generated bundle: `app/build/outputs/bundle/release/app-release.aab` (**3.7 MB**)
+  - Generated R8 mapping file: `app/build/outputs/mapping/release/mapping.txt` (**30 MB**)
+- **Feature Graphic:** `1024 × 500 px`, 8-bit RGB PNG, visually checked (no clipped edges or typos).
 
 ---
 
-## Nächste Schritte (Phase 3b, 5 & 6)
+## Next Steps (Phase 3b, 5 & 6)
 
-1. **Upload-Keystore einmalig erzeugen & extern sichern** (außerhalb des Git-Repos unter `~/.android/keystores/smartmirror-upload.jks`):
+1. **Generate upload keystore once & back up externally** (outside the Git repo at `~/.android/keystores/smartmirror-upload.jks`):
    ```bash
    mkdir -p "$HOME/.android/keystores"
    keytool -genkey -v \
@@ -47,15 +47,15 @@ Auf dem Branch `feature/play-store-release` wurde **Smart Mirror** (`de.jendit.s
      -keyalg RSA -keysize 4096 -validity 10000 \
      -alias smartmirror-upload
    ```
-2. **Signiertes `.aab` bauen & prüfen:**
+2. **Build & verify signed `.aab`:**
    ```bash
    ANDROID_HOME=/home/droid/Android/Sdk \
    ANDROID_UPLOAD_KEYSTORE_PATH="$HOME/.android/keystores/smartmirror-upload.jks" \
    ANDROID_UPLOAD_KEY_ALIAS="smartmirror-upload" \
-   ANDROID_UPLOAD_KEYSTORE_PASSWORD="<dein-keystore-passwort>" \
-   ANDROID_UPLOAD_KEY_PASSWORD="<dein-key-passwort>" \
+   ANDROID_UPLOAD_KEYSTORE_PASSWORD="<your-keystore-password>" \
+   ANDROID_UPLOAD_KEY_PASSWORD="<your-key-password>" \
    ./gradlew bundleRelease \
      --project-cache-dir="$HOME/.cache/projects/$(basename "$PWD")-$(pwd -P | sha1sum | cut -c1-8)/gradle" \
      --no-daemon --max-workers=1 -Dorg.gradle.jvmargs="-Xmx2048m"
    ```
-3. **Play Console (nach Identitäts- & Telefon-Freischaltung):** App anlegen, Play App Signing aktivieren, Checkliste aus `store_listing.md` ausfüllen, `app-release.aab` in **Internal Testing** prüfen → **Closed Testing** (≥ 12 aktive Tester, 14 Tage am Stück) → **Production**.
+3. **Play Console (after identity & phone verification):** Create app, enable Play App Signing, complete the checklist from `store_listing.md`, smoke-test `app-release.aab` in **Internal Testing** → **Closed Testing** (≥ 12 active testers, 14 consecutive days) → **Production**.

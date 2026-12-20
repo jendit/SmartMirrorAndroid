@@ -1,24 +1,24 @@
-# Google Play Store – Texte, Assets & Play-Console-Checkliste (`v1.2.1`)
+# Google Play Store – Copy, Assets & Play Console Checklist (`v1.2.1`)
 
-Diese Datei enthält alle fertig formulierten **Store-Listing-Texte (Deutsch & Englisch)** sowie eine **Copy-Paste-Checkliste** für sämtliche Formulare in der Google Play Console.
+This file contains the ready-to-use **Store Listing Copy (German & English)** as well as a **copy-paste checklist** for all Google Play Console forms. *(The verbatim `de-DE` listing text is kept in German inside its fenced blocks below.)*
 
 ---
 
-## 1. Store-Listing-Texte – Deutsch (`de-DE`)
+## 1. Store Listing Copy – German (`de-DE`)
 
-### App-Name *(max. 30 Zeichen)*
+### App Name *(max. 30 characters)*
 ```text
 Smart Mirror
 ```
-*(12 Zeichen)*
+*(12 characters)*
 
-### Kurzbeschreibung *(max. 80 Zeichen)*
+### Short Description *(max. 80 characters)*
 ```text
 Kostenloses, werbefreies Smart-Mirror- & Info-Dashboard ohne API-Keys.
 ```
-*(70 Zeichen)*
+*(70 characters)*
 
-### Vollständige Beschreibung *(max. 4.000 Zeichen)*
+### Full Description *(max. 4,000 characters)*
 ```text
 Smart Mirror verwandelt einen Zwei-Wege-Spiegel (z. B. mit Raspberry Pi 4 unter Android), ein Wand-Tablet, einen 4:3-Monitor oder ein E-Ink-Display in ein ruhiges 24/7-Informations-Dashboard – komplett kostenlos, werbefrei, ohne Konto und ohne API-Keys.
 
@@ -47,7 +47,7 @@ DATENSCHUTZ, OPEN SOURCE & PROJEKTHINTERGRUND
 • Transparentes Portfolio-Projekt: Entstanden aus einem privaten DIY-Smart-Mirror-Projekt (seit 2017) und in der aktuellen Jetpack-Compose-Generation gezielt mit moderner KI-Unterstützung (Google Gemini / Antigravity) entwickelt – inklusive offenem Entwicklungs-Tagebuch (devDiary) auf GitHub.
 ```
 
-### Versionshinweise (`v1.2.1` – `de-DE`, max. 500 Zeichen)
+### Release Notes (`v1.2.1` – `de-DE`, max. 500 characters)
 ```text
 Erste Google-Play-Version (1.2.1):
 • Ziel-SDK auf Android 16 (API 36) aktualisiert (weiterhin kompatibel ab Android 8.0 / API 26)
@@ -57,7 +57,7 @@ Erste Google-Play-Version (1.2.1):
 
 ---
 
-## 2. Store-Listing-Texte – Englisch (`en-US`)
+## 2. Store Listing Copy – English (`en-US`)
 
 ### App Name *(max. 30 characters)*
 ```text
@@ -110,34 +110,34 @@ Initial Google Play release (1.2.1):
 
 ---
 
-## 3. Store-Assets Übersicht
+## 3. Store Assets Overview
 
-| Asset | Anforderung | Datei im Repo | Status |
+| Asset | Requirement | File in Repo | Status |
 | :--- | :--- | :--- | :--- |
-| **App-Icon** | `512 × 512 px`, PNG (32-bit, ≤ 1 MB) | `docs/images/app_icon.png` (65 KB) | ✅ Bereit |
-| **Feature Graphic** | `1024 × 500 px`, PNG/JPEG | `docs/store/feature_graphic.png` (580 KB) | ✅ Bereit |
-| **Phone-Screenshots** | Mind. 2, 16:9 / 9:16 | `docs/images/mirror_dark_en.png`, `mirror_dark_de.png`, `dashboard_light_landscape.png`, `dashboard_eink_landscape.png` | ✅ Bereit |
-| **Tablet / Large-Screen Screenshots** | Empfohlen (7" & 10") | `docs/images/dashboard_light_landscape.png` (`1920×1080`), `dashboard_eink_landscape.png` (`1920×1080`), `config_dialog_en.png` (`2880×1800`) | ✅ Bereit |
+| **App Icon** | `512 × 512 px`, PNG (32-bit, ≤ 1 MB) | `docs/images/app_icon.png` (65 KB) | ✅ Ready |
+| **Feature Graphic** | `1024 × 500 px`, PNG/JPEG | `docs/store/feature_graphic.png` (580 KB) | ✅ Ready |
+| **Phone Screenshots** | Min. 2, 16:9 / 9:16 | `docs/images/mirror_dark_en.png`, `mirror_dark_de.png`, `dashboard_light_landscape.png`, `dashboard_eink_landscape.png` | ✅ Ready |
+| **Tablet / Large-Screen Screenshots** | Recommended (7" & 10") | `docs/images/dashboard_light_landscape.png` (`1920×1080`), `dashboard_eink_landscape.png` (`1920×1080`), `config_dialog_en.png` (`2880×1800`) | ✅ Ready |
 
 ---
 
-## 4. Play-Console-Formulare (Copy-Paste-Checkliste)
+## 4. Play Console Forms (Copy-Paste Checklist)
 
-| Abschnitt in Play Console | Empfohlene Angabe |
+| Play Console Section | Recommended Entry |
 | :--- | :--- |
-| **App-Name & Typ** | `Smart Mirror` · **App** (kein Spiel) · **Kostenlos** |
-| **Kategorie** | **Tools** *(oder Personalisierung)* |
-| **Öffentliche Kontakt-E-Mail** | `dev@jendit.de` |
+| **App Name & Type** | `Smart Mirror` · **App** (not a game) · **Free** |
+| **Category** | **Tools** *(or Personalization)* |
+| **Public Contact Email** | `dev@jendit.de` |
 | **Website** | `https://github.com/jendit/SmartMirrorAndroid` |
-| **Datenschutzerklärung (URL)** | `https://github.com/jendit/SmartMirrorAndroid/blob/main/PRIVACY.md` |
-| **Play App Signing** | Aktiviert (Google verwaltet App Signing Key; lokaler Key ist Upload Key) |
-| **Datensicherheit (Data Safety)** | Erhebt oder teilt die App Nutzerdaten? → **Nein** (Einstellungen nur lokal in DataStore; kein Tracking/Analytics/Account; keine GPS-Berechtigung) |
-| **Werbung (Ads)** | **Nein**, meine App enthält keine Werbung |
-| **App-Zugriff** | **Alle Funktionen sind ohne besonderen Zugriff (Login) verfügbar** |
-| **Inhaltsbewertung (IARC)** | Fragebogen ausfüllen → erwartet: **USK 0 / PEGI 3 / Everyone** |
-| **Zielgruppe** | **18+** *(oder 13+ – vermeidet zusätzliche „Families Policy“-Prüfungen)* |
-| **News-Apps** | Hauptzweck ist ein konfigurierbares Smart-Mirror-/Dashboard-Tool mit optionalem News-Ticker (ARD Tagesschau & Google News RSS). Falls als News-Aggregator deklariert: Einzelentwickler, Kontakt `dev@jendit.de`, Quellen werden transparent angezeigt und in-app im Display-Tab inkl. Kontakt/Datenschutz verlinkt. |
-| **KI-generierte Inhalte (In-App)** | **Nein** (die App enthält keine generativen KI-Funktionen für Nutzer) |
-| **Regierungs-Apps / Finanzen / Gesundheit** | Jeweils **Nein** |
-| **EU-DSA-Händlerstatus** | **Kein Händler (Privatperson)** – komplett kostenlos, keine Werbung, keine IAPs |
-| **Rollout-Tracks** | 1. **Internal Testing** (eigener Smoke-Test mit Play-signiertem APK) → 2. **Closed Testing** (≥ 12 aktive Tester, empfohlen 14–16 als Puffer, **14 Tage am Stück**) → 3. **Production** |
+| **Privacy Policy URL** | `https://github.com/jendit/SmartMirrorAndroid/blob/main/PRIVACY.md` |
+| **Play App Signing** | Enabled (Google manages App Signing Key; local key is Upload Key) |
+| **Data Safety** | Does the app collect or share user data? → **No** (settings stored strictly locally in DataStore; no tracking/analytics/account; no GPS permission) |
+| **Ads** | **No**, this app does not contain ads |
+| **App Access** | **All functionality is available without special access (no login)** |
+| **Content Rating (IARC)** | Complete questionnaire → expected: **USK 0 / PEGI 3 / Everyone** |
+| **Target Audience** | **18+** *(or 13+ — avoids additional Families Policy reviews)* |
+| **News Apps** | Primary purpose is a configurable smart mirror / dashboard tool with an optional news ticker (ARD Tagesschau & Google News RSS). If declared as a news aggregator: solo developer, contact `dev@jendit.de`, sources transparently displayed and linked in-app inside the Display tab alongside contact/privacy policy. |
+| **AI-Generated Content (In-App)** | **No** (the app does not include user-facing generative AI features) |
+| **Government / Financial / Health Apps** | **No** for each |
+| **EU DSA Trader Status** | **Non-trader (individual)** — completely free, no ads, no IAPs |
+| **Rollout Tracks** | 1. **Internal Testing** (smoke test with Play-signed APK) → 2. **Closed Testing** (≥ 12 active testers, recommend 14–16 as buffer, **14 consecutive days**) → 3. **Production** |

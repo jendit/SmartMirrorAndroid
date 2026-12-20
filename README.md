@@ -112,7 +112,7 @@ While the earlier Python generations and the initial native Android app were bui
 
 - **Major Feature Overhaul & Settings System:** The complete fullscreen configuration system (`DataStore` + `ConfigDialog`), flexible 3×3 zone grid layout, Light/E-Ink themes, keyless API migrations (Open-Meteo, Transitous, Google News RSS), live DE/EN localization, and unit/Compose UI tests were designed and implemented with AI coding agents.
 - **Visual Assets:** The 3D adaptive launcher icon and simplified bus vector icon were initially generated with **Google Gemini** and refined iteratively.
-- **Transparent Dev Log:** Feature plans, task lists, verification notes, and screenshots of the AI-assisted iterations are documented in [`devDiary/`](devDiary/README.md) *(written in German)*.
+- **Transparent Dev Log:** Feature plans, task lists, verification notes, and screenshots of the AI-assisted iterations are documented in [`devDiary/`](devDiary/README.md) *(in English)*.
 
 ---
 

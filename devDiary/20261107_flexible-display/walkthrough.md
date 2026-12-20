@@ -1,80 +1,80 @@
-# Walkthrough: Flexibles Display-, Layout- & Theme-System
+# Walkthrough: Flexible Display, Layout & Theme System
 
-- **Datum:** 2026-11-07
+- **Date:** 2026-11-07
 - **Branch:** `feature/flexible-display`
 
-Alle geplanten Erweiterungen zur flexiblen Nutzung des Smart Mirrors auf unterschiedlichsten Hardware-Setups (klassischer Zwei-Wege-Spiegel, 4:3-/16:9-Dashboards im Hoch- oder Querformat sowie E-Ink-Displays) sind umgesetzt und getestet. Sämtliche bisherigen Einstellungen bleiben als rückwärtskompatibler Standard (`DARK`, `SYSTEM`-Ausrichtung, `100 %`-Skalierung, klassisches Layout, `LIVE`-Refresh) erhalten.
+All planned enhancements for running the Smart Mirror flexibly on diverse hardware setups (classic two-way mirror, 4:3 / 16:9 dashboards in portrait or landscape, and E-Ink displays) are implemented and tested. All previous settings remain intact as backward-compatible defaults (`DARK`, `SYSTEM` orientation, `100%` scale, classic layout, `LIVE` refresh).
 
-## Visuelle Ergebnisse auf `"SmartMirror Portrait"`
+## Visual Results on `"SmartMirror Portrait"`
 
-### 1. Klassischer Zwei-Wege-Spiegel (Standard: Hochformat, `DARK` `#000000`)
+### 1. Classic Two-Way Mirror (Default: Portrait, `DARK` `#000000`)
 
-![Standard-Ansicht im Hochformat mit reinem Schwarz (#000000)](./portrait_dark_default.png)
+![Default portrait view in pure black (#000000)](./portrait_dark_default.png)
 
-### 2. Querformat-Dashboard (`LIGHT` `#FFFFFF` mit kontrastreichen Wetter-Icons)
+### 2. Landscape Dashboard (`LIGHT` `#FFFFFF` with high-contrast weather icons)
 
-![Querformat-Dashboard im Light-Theme mit angepasster Wetter-Icon-ColorMatrix](./landscape_light_dashboard.png)
+![Landscape dashboard in Light theme with adapted weather icon ColorMatrix](./landscape_light_dashboard.png)
 
-### 3. E-Ink-Modus (`E_INK`: monochromer `#000000`/`#FFFFFF`-Kontrast ohne Alpha-Verläufe)
+### 3. E-Ink Mode (`E_INK`: monochrome `#000000`/`#FFFFFF` contrast without alpha fades)
 
-![Querformat im E-Ink-Modus ohne Graustufen-Verläufe und mit rein schwarzen Icons](./landscape_eink_mode.png)
+![Landscape in E-Ink mode without grayscale gradients and with pure black icons](./landscape_eink_mode.png)
 
-### 4. Konfigurationsfenster: Visueller 3×3-Zonen-Picker & Reiter *Darstellung*
+### 4. Configuration Dialog: Visual 3×3 Zone Picker & *Display* Tab
 
-| Reiter *Module* (3×3-Zonen-Picker, Reihenfolge & Modul-Größe) | Reiter *Darstellung* (Dark-Theme) | Reiter *Darstellung* (adaptives Light-Theme) |
+| *Modules* Tab (3×3 zone picker, order & module size) | *Display* Tab (Dark theme) | *Display* Tab (adaptive Light theme) |
 | --- | --- | --- |
-| ![Reiter Module mit 3x3-Zonen-Picker](./config_modules_zones.png) | ![Reiter Darstellung im Dark-Modus](./config_display_tab.png) | ![Reiter Darstellung im Light-Modus](./config_display_light.png) |
+| ![Modules tab with 3x3 zone picker](./config_modules_zones.png) | ![Display tab in Dark mode](./config_display_tab.png) | ![Display tab in Light mode](./config_display_light.png) |
 
-### 5. Kompaktes Smartphone-Layout (Cutout-Safe) & neues 3D-App-Icon
+### 5. Compact Smartphone Layout (Cutout-Safe) & New 3D App Icon
 
-| Kompakter Konfigurationsdialog auf *Google Pixel 10 Pro* (Android 17) | Neues 3D-Smart-Mirror-App-Icon |
+| Compact config dialog on *Google Pixel 10 Pro* (Android 17) | New 3D Smart Mirror App Icon |
 | --- | --- |
-| ![Kompakter Konfigurationsdialog mit Cutout-Unterstützung auf Pixel 10 Pro](./config_pixel10pro_compact.png) | ![Neues 3D-Smart-Mirror-App-Icon](./app_icon_preview.png) |
+| ![Compact config dialog with cutout support on Pixel 10 Pro](./config_pixel10pro_compact.png) | ![New 3D Smart Mirror app icon](./app_icon_preview.png) |
 
 ---
 
-## Wichtigste Neuerungen
+## Key Changes
 
-1. **Rückwärtskompatibles Einstellungsmodell & DataStore-Persistenz**
-   - [MirrorSettings.kt](../../app/src/main/java/de/jendit/smartmirror/data/settings/MirrorSettings.kt) und [SettingsRepository.kt](../../app/src/main/java/de/jendit/smartmirror/data/settings/SettingsRepository.kt) persistieren `MirrorThemeMode` (`DARK`, `LIGHT`, `E_INK`), `ScreenOrientationMode` (`SYSTEM`, `PORTRAIT`, `LANDSCAPE`, `REVERSE_PORTRAIT`, `REVERSE_LANDSCAPE`), 3×3-`WidgetZone` + Stapel-Reihenfolge je Modul, globale Schrift-Skalierung (`75 %–150 %`), relative Modul-Größe (`SMALL`, `NORMAL`, `LARGE`), Vorschau-Anzahlen (`1..5`) sowie `RefreshProfile` (`LIVE`, `E_INK`, `CUSTOM`) inklusive Einzelintervallen.
-   - Bestehende Installationen übernehmen ohne Datenverlust automatisch die bisherigen Standardwerte.
+1. **Backward-Compatible Settings Model & DataStore Persistence**
+   - [MirrorSettings.kt](../../app/src/main/java/de/jendit/smartmirror/data/settings/MirrorSettings.kt) and [SettingsRepository.kt](../../app/src/main/java/de/jendit/smartmirror/data/settings/SettingsRepository.kt) persist `MirrorThemeMode` (`DARK`, `LIGHT`, `E_INK`), `ScreenOrientationMode` (`SYSTEM`, `PORTRAIT`, `LANDSCAPE`, `REVERSE_PORTRAIT`, `REVERSE_LANDSCAPE`), 3×3 `WidgetZone` + per-module stacking order, global font scale (`75%–150%`), relative module size (`SMALL`, `NORMAL`, `LARGE`), preview counts (`1..5`), and `RefreshProfile` (`LIVE`, `E_INK`, `CUSTOM`) including individual intervals.
+   - Existing installations seamlessly inherit previous defaults without data loss.
 
-2. **Responsives 3×3-Zonen-Raster & Ausrichtungslogik**
-   - [SmartMirror.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/SmartMirror.kt) ordnet aktive Module frei den 9 Bildschirmzonen (`Oben`/`Mitte`/`Unten` × `Links`/`Mitte`/`Rechts`) zu und stapelt mehrere Module innerhalb derselben Zone in konfigurierbarer Reihenfolge.
-   - Alleinstehende Zeilen-Widgets (wie standardmäßig `News` in `BOTTOM_START`) dehnen sich automatisch über die volle Bildschirmbreite aus, solange Nachbarspalten derselben Zeile frei sind.
-   - Jedes Widget richtet seine Inhalte spaltengerecht (`Start` / `Center` / `End`) aus, während `EmptyMirrorBackground` (Long-Press nur auf freien Flächen) und `widgetPointerShield` auf allen Vordergrund-Widgets unverändert erhalten bleiben.
+2. **Responsive 3×3 Zone Grid & Alignment Logic**
+   - [SmartMirror.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/SmartMirror.kt) places active modules freely across 9 screen zones (`Top`/`Middle`/`Bottom` × `Left`/`Center`/`Right`) and stacks multiple modules inside the same zone in configurable order.
+   - Standalone row widgets (such as default `News` in `BOTTOM_START`) automatically expand across the full screen width whenever adjacent columns in the same row are empty.
+   - Each widget aligns its content per column (`Start` / `Center` / `End`), while `EmptyMirrorBackground` (long-press strictly on empty areas) and `widgetPointerShield` on all foreground widgets remain unchanged.
 
-3. **Drei Farbschemata (`DARK`, `LIGHT`, `E_INK`) & Kontrast-Mapping**
-   - [Color.kt](../../app/src/main/java/de/jendit/smartmirror/ui/theme/Color.kt) und [Theme.kt](../../app/src/main/java/de/jendit/smartmirror/ui/theme/Theme.kt) stellen über `LocalMirrorVisuals` modusspezifische Vorder-/Hintergrundfarben, abgedunkelte Temperaturfarben im Light-Modus sowie adaptive Dialog-Paletten (`DarkDialogPalette`, `LightDialogPalette`, `EInkDialogPalette`) bereit.
-   - Weiße Wolken-Konturen der bestehenden Wetter-Vektorgrafiken werden im `LIGHT`-Modus verlustfrei per Zero-Offset-`ColorMatrix` (`LightWeatherIconMatrix`) auf dunkles Schiefergrau abgebildet (Sonne und Regentropfen behalten ihre Farbakzente) und im `E_INK`-Modus per `ColorFilter.tint(Color.Black)` rein monochrom dargestellt.
-   - Im `E_INK`-Modus werden sämtliche Alpha-Abstufungen in `Weather` und `VgnDepartures` deaktiviert (`useAlphaFade = false`).
+3. **Three Color Themes (`DARK`, `LIGHT`, `E_INK`) & Contrast Mapping**
+   - [Color.kt](../../app/src/main/java/de/jendit/smartmirror/ui/theme/Color.kt) and [Theme.kt](../../app/src/main/java/de/jendit/smartmirror/ui/theme/Theme.kt) provide mode-specific foreground/background colors via `LocalMirrorVisuals`, darkened temperature colors in Light mode, and adaptive dialog palettes (`DarkDialogPalette`, `LightDialogPalette`, `EInkDialogPalette`).
+   - White cloud contours in existing weather vectors are mapped losslessly to dark slate via a zero-offset `ColorMatrix` (`LightWeatherIconMatrix`) in `LIGHT` mode (preserving amber sun and blue rain accents) and rendered pure monochrome via `ColorFilter.tint(Color.Black)` in `E_INK` mode.
+   - In `E_INK` mode, all alpha fades in `Weather` and `VgnDepartures` are disabled (`useAlphaFade = false`).
 
-4. **Proportionale Schrift- & Icon-Skalierung sowie Vorschau-Anzahlen**
-   - Über [WidgetDisplayStyle.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/WidgetDisplayStyle.kt) skalieren [DateAndTime.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/DateAndTime.kt), [Weather.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/Weather.kt), [WeatherItem.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/WeatherItem.kt), [VgnDepartures.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/VgnDepartures.kt), [News.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/News.kt) und [NewsItem.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/NewsItem.kt) alle Schriftgrößen, Vektor-Icons und die dynamische `News`-Containerhöhe gemeinsam aus globalem Faktor (`0.75f..1.50f`) × Modul-Faktor (`0.85f` / `1.0f` / `1.20f`).
-   - Sowohl die Anzahl der 3-Stunden-Wettereinträge (`weatherForecastCount`, `1..5`) als auch die gleichzeitig sichtbaren Schlagzeilen (`newsVisibleCount`, `1..5`) lassen sich für kompakte Querformat-Displays reduzieren.
+4. **Proportional Font & Icon Scaling and Preview Counts**
+   - Via [WidgetDisplayStyle.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/WidgetDisplayStyle.kt), [DateAndTime.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/DateAndTime.kt), [Weather.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/Weather.kt), [WeatherItem.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/WeatherItem.kt), [VgnDepartures.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/VgnDepartures.kt), [News.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/News.kt), and [NewsItem.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/NewsItem.kt) scale all text sizes, vector icons, and the dynamic `News` container height together from global factor (`0.75f..1.50f`) × module factor (`0.85f` / `1.0f` / `1.20f`).
+   - Both the number of 3-hour weather entries (`weatherForecastCount`, `1..5`) and visible headlines (`newsVisibleCount`, `1..5`) can be reduced for compact landscape displays.
 
-5. **Gebündelte Display-Refresh-Raten & E-Ink-Optimierungen**
-   - [DateTimeViewModel.kt](../../app/src/main/java/de/jendit/smartmirror/viewmodel/DateTimeViewModel.kt) steuert neben Uhrzeit/Datum einen zentralen `uiTickMillis`-Takt gemäß `uiRefreshSeconds` (`1 s` bis `900 s`, ruhiger Einzel-Wakeup bei `>= 60 s`).
-   - [VgnViewModel.kt](../../app/src/main/java/de/jendit/smartmirror/viewmodel/VgnViewModel.kt), [WeatherViewModel.kt](../../app/src/main/java/de/jendit/smartmirror/viewmodel/WeatherViewModel.kt) und [NewsViewModel.kt](../../app/src/main/java/de/jendit/smartmirror/viewmodel/NewsViewModel.kt) übernehmen geänderte Netzwerk-Abrufintervalle reaktiv per `collectLatest`.
-   - Bei langsamen Display-Refresh-Intervallen (`uiRefreshSeconds > 60`) blendet `formatDepartureRowText` in [VgnDepartures.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/VgnDepartures.kt) potenziell veraltete Minuten-Countdowns `"(X min)"` automatisch aus und zeigt nur exakte Abfahrtszeiten (`HH:mm`).
-   - Deaktivierte Animationen (`enableAnimations = false`, Standard im `E_INK`-Profil) schalten den News-Ticker von weichem `animateScrollToItem` auf harte Seitensprünge per `scrollToItem` um.
+5. **Consolidated Display Refresh Rates & E-Ink Optimizations**
+   - [DateTimeViewModel.kt](../../app/src/main/java/de/jendit/smartmirror/viewmodel/DateTimeViewModel.kt) drives a central `uiTickMillis` pulse according to `uiRefreshSeconds` (`1 s` to `900 s`, calm single wake-up at `>= 60 s`).
+   - [VgnViewModel.kt](../../app/src/main/java/de/jendit/smartmirror/viewmodel/VgnViewModel.kt), [WeatherViewModel.kt](../../app/src/main/java/de/jendit/smartmirror/viewmodel/WeatherViewModel.kt), and [NewsViewModel.kt](../../app/src/main/java/de/jendit/smartmirror/viewmodel/NewsViewModel.kt) pick up updated network polling intervals reactively via `collectLatest`.
+   - At slow display refresh intervals (`uiRefreshSeconds > 60`), `formatDepartureRowText` in [VgnDepartures.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/VgnDepartures.kt) automatically hides potentially stale minute countdowns `"(X min)"` and shows exact departure times (`HH:mm`) only.
+   - Disabling animations (`enableAnimations = false`, default in the `E_INK` profile) switches the news ticker from smooth `animateScrollToItem` to instant `scrollToItem` jumps.
 
-6. **Kompakt-Display- & Display-Cutout-Anpassung im Konfigurationsfenster**
-   - In [ConfigDialog.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/settings/ConfigDialog.kt) deckt das `Dialog`-Fenster den Bildschirm per `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS` + `MATCH_PARENT` auch auf Smartphones mit Punch-Hole-Kamera randlos ab, ohne nach unten verschoben zu werden.
-   - Header, Reiter, Scrollbereich und Fußleiste berücksichtigen `WindowInsets.safeDrawing` (Kamera-Cutout, abgerundete Display-Ecken, Systemleisten & Bildschirmtastatur) und schalten auf schmalen (`< 500 dp`) bzw. niedrigen Querformat-Displays (`< 480 dp`) automatisch auf kompaktere Abstände und Schriftgrößen um.
+6. **Compact Display & Display Cutout Handling in Config Dialog**
+   - In [ConfigDialog.kt](../../app/src/main/java/de/jendit/smartmirror/ui/composables/settings/ConfigDialog.kt), the `Dialog` window covers the screen edge-to-edge on punch-hole smartphones via `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS` + `MATCH_PARENT` without shifting downward.
+   - Header, tabs, scroll area, and footer respect `WindowInsets.safeDrawing` (camera cutout, rounded corners, system bars & soft keyboard) and automatically switch to tighter spacing and font sizes on narrow (`< 500 dp`) or short landscape (`< 480 dp`) displays.
 
-7. **Neues 3D-Smart-Mirror-App-Icon (Adaptive & Material You Monochrom)**
-   - Ersetzt das Standard-Android-Icon durch das 3D-Perspektiv-Icon des Smart Mirrors: Vektor-Linearverlauf in [ic_launcher_background.xml](../../app/src/main/res/drawable/ic_launcher_background.xml), hochauflösende Lossless-WebP-Dichten (`mdpi` bis `xxxhdpi`, skaliert für die `72 dp`-Kreismaske), aktualisiertes [ic_launcher_foreground.xml](../../app/src/main/res/drawable/ic_launcher_foreground.xml) sowie eine ausgeschnittene Material-You-Silhouette in [ic_launcher_monochrome.xml](../../app/src/main/res/drawable/ic_launcher_monochrome.xml) (verknüpft über [ic_launcher.xml](../../app/src/main/res/mipmap-anydpi/ic_launcher.xml) und [ic_launcher_round.xml](../../app/src/main/res/mipmap-anydpi/ic_launcher.xml)).
+7. **New 3D Smart Mirror App Icon (Adaptive & Material You Monochrome)**
+   - Replaces the default Android icon with a 3D perspective Smart Mirror icon: vector linear gradient in [ic_launcher_background.xml](../../app/src/main/res/drawable/ic_launcher_background.xml), high-res lossless WebP densities (`mdpi` through `xxxhdpi`, scaled for the `72 dp` circular mask), updated [ic_launcher_foreground.xml](../../app/src/main/res/drawable/ic_launcher_foreground.xml), and a cutout Material You silhouette in [ic_launcher_monochrome.xml](../../app/src/main/res/drawable/ic_launcher_monochrome.xml) (linked via [ic_launcher.xml](../../app/src/main/res/mipmap-anydpi/ic_launcher.xml) and [ic_launcher_round.xml](../../app/src/main/res/mipmap-anydpi/ic_launcher_round.xml)).
 
 ---
 
-## Durchgeführte Verifikation
+## Verification Performed
 
-- `./gradlew testDebugUnitTest`: **Erfolgreich** (inkl. neuer Tests für `MirrorSettings`-Profile/Zonen/Skalierung, `DataStore`-Serialisierung, `DateTimeViewModel`-Refresh-Intervall sowie `formatDepartureRowText` in [SettingsViewModelAndSerializationTest.kt](../../app/src/test/java/de/jendit/smartmirror/viewmodel/SettingsViewModelAndSerializationTest.kt), [DateTimeViewModelTest.kt](../../app/src/test/java/de/jendit/smartmirror/viewmodel/DateTimeViewModelTest.kt) und [VgnAndWeatherHelpersTest.kt](../../app/src/test/java/de/jendit/smartmirror/ui/composables/VgnAndWeatherHelpersTest.kt)).
-- `./gradlew connectedDebugAndroidTest`: **12/12 Compose-UI-Tests erfolgreich** ([SmartMirrorComposeTest.kt](../../app/src/androidTest/java/de/jendit/smartmirror/ui/composables/SmartMirrorComposeTest.kt), inkl. Tests für den Reiter *Darstellung*, Theme-Umschaltung, 3×3-Zonen-Neupositionierung sowie kompakte Display-Größen).
-- `./gradlew assembleDebug`, `./gradlew installDebug` & `./gradlew assembleRelease`: **Erfolgreich** gebaut (inkl. `lintVitalRelease`).
-- **Emulator- & Hardware-Tests:**
-  - `SmartMirror_Portrait` (`1080×1920`, Android 15) & neu eingerichtetes Querformat-AVD `SmartMirror_Landscape` (`1920×1080`, Android 15)
-  - Neu eingerichtetes `SmartMirror_Pixel10Pro` (`pixel_10_pro`, `1280×2856`, Android 17 / API 37.0)
-  - Physisches **Google Pixel 10 Pro** (Android 17 Beta via WLAN-ADB)
-  - Physischer **Smart Mirror (Raspberry Pi 4 / `lineage_rpi4`)** via ADB + Remmina VNC
+- `./gradlew testDebugUnitTest`: **Passed** (including new tests for `MirrorSettings` profiles/zones/scaling, `DataStore` serialization, `DateTimeViewModel` refresh interval, and `formatDepartureRowText` in [SettingsViewModelAndSerializationTest.kt](../../app/src/test/java/de/jendit/smartmirror/viewmodel/SettingsViewModelAndSerializationTest.kt), [DateTimeViewModelTest.kt](../../app/src/test/java/de/jendit/smartmirror/viewmodel/DateTimeViewModelTest.kt), and [VgnAndWeatherHelpersTest.kt](../../app/src/test/java/de/jendit/smartmirror/ui/composables/VgnAndWeatherHelpersTest.kt)).
+- `./gradlew connectedDebugAndroidTest`: **12/12 Compose UI tests passed** ([SmartMirrorComposeTest.kt](../../app/src/androidTest/java/de/jendit/smartmirror/ui/composables/SmartMirrorComposeTest.kt), including tests for the *Display* tab, theme switching, 3×3 zone repositioning, and compact display sizes).
+- `./gradlew assembleDebug`, `./gradlew installDebug` & `./gradlew assembleRelease`: **Built successfully** (including `lintVitalRelease`).
+- **Emulator & Hardware Tests:**
+  - `SmartMirror_Portrait` (`1080×1920`, Android 15) & newly created landscape AVD `SmartMirror_Landscape` (`1920×1080`, Android 15)
+  - Newly created `SmartMirror_Pixel10Pro` (`pixel_10_pro`, `1280×2856`, Android 17 / API 37.0)
+  - Physical **Google Pixel 10 Pro** (Android 17 Beta via wireless ADB)
+  - Physical **Smart Mirror (Raspberry Pi 4 / `lineage_rpi4`)** via ADB + Remmina VNC

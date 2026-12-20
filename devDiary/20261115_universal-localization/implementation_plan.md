@@ -1,25 +1,25 @@
-# Umsetzungsplan: Universelle Lokalisierung & API-Erweiterung (`feature/universal-localization`)
+# Implementation Plan: Universal Localization & API Expansion (`feature/universal-localization`)
 
-- **Datum:** 2026-11-15
+- **Date:** 2026-11-15
 - **Branch:** `feature/universal-localization`
 
-Dieser Plan beschreibt die Weiterentwicklung der Smart-Mirror-App von einer rein auf Deutschland/Franken (Tagesschau, VGN, deutsche UI) und einen OpenWeatherMap-API-Key zugeschnittenen Anwendung hin zu einer **universell nutzbaren, mehrsprachigen** Dashboard- und Spiegel-App ohne verpflichtende API-Keys.
+This plan describes evolving the Smart Mirror app from a setup tailored exclusively to Germany/Franconia (Tagesschau, VGN, German UI) and an OpenWeatherMap API key into a **universally usable, multilingual** dashboard and mirror app without mandatory API keys.
 
 > [!IMPORTANT]
-> **Abwärtskompatibilität & nahtlose Migration:** Bestehende DataStore-Konfigurationen bleiben erhalten:
-> - Bestehende Koordinaten (`weatherLat`, `weatherLon`) werden direkt mit Open-Meteo weiterverwendet (ohne API-Key).
-> - Bestehende VGN-Haltestellen (`vgnStopId != null`) migrieren automatisch auf `TransitProvider.VGN`, während Neuinstallationen mit `TransitProvider.TRANSITOUS` als weltweitem Standard starten.
-> - Die reine Spiegelfläche (`EmptyMirrorBackground`, kein permanentes UI-Chrome) bleibt unangetastet; erforderliche Attributions (Transitous / Open-Meteo) sowie die App-Version (`BuildConfig.VERSION_NAME` / `VERSION_CODE`) erscheinen ausschließlich im Konfigurationsdialog.
+> **Backward Compatibility & Seamless Migration:** Existing DataStore configurations are preserved:
+> - Existing coordinates (`weatherLat`, `weatherLon`) continue directly with Open-Meteo (no API key needed).
+> - Existing VGN stops (`vgnStopId != null`) migrate automatically to `TransitProvider.VGN`, while fresh installs default to worldwide `TransitProvider.TRANSITOUS`.
+> - The unobstructed mirror surface (`EmptyMirrorBackground`, no permanent UI chrome) remains untouched; required attributions (Transitous / Open-Meteo) and app version (`BuildConfig.VERSION_NAME` / `VERSION_CODE`) appear exclusively inside the configuration dialog.
 
 ---
 
-## 1. Architektur-Überblick
+## 1. Architecture Overview
 
 ```mermaid
 flowchart TD
     DS["Preferences DataStore"] --> SR["SettingsRepository"]
     SR --> LOC["AppLanguage / Units / TimeFormat"]
-    LOC --> UI["Resourcen (values / values-de)"]
+    LOC --> UI["Resources (values / values-de)"]
     SR --> WVM["WeatherViewModel (Open-Meteo, 1h/3h)"]
     SR --> VVM["VgnViewModel (Transitous + VGN)"]
     SR --> NVM["NewsViewModel (Tagesschau + Google News RSS)"]
@@ -33,71 +33,71 @@ flowchart TD
 
 ---
 
-## 2. Lokalisierung, Sprache & Einheiten
+## 2. Localization, Language & Units
 
-- **Konfigurationsfelder in `MirrorSettings`:**
+- **Configuration fields in `MirrorSettings`:**
   - `appLanguage: AppLanguage` (`AUTO`, `DE`, `EN`)
-  - `temperatureUnit: TemperatureUnit` (`AUTO`, `CELSIUS`, `FAHRENHEIT` – `AUTO` liest Android-14+-Regionalpräferenzen `-u-mu-*` mit Länder-Fallback aus)
+  - `temperatureUnit: TemperatureUnit` (`AUTO`, `CELSIUS`, `FAHRENHEIT` — `AUTO` reads Android 14+ regional preferences `-u-mu-*` with country fallback)
   - `timeFormatMode: TimeFormatMode` (`AUTO`, `HOUR_24`, `HOUR_12`)
-- **Android String-Ressourcen:**
-  - `app/src/main/res/values/strings.xml` (Englisch als Standard-Fallback)
-  - `app/src/main/res/values-de/strings.xml` (Deutsch)
-  - Live-Locale-Auflösung im Compose-UI über einen `LocalizedResources`-Provider (`createConfigurationContext`), sodass Sprachwechsel im `ConfigDialog` sofort ohne Activity-Neustart wirksam werden.
-- **Formatierung in Widgets & ViewModels:**
-  - `DateTimeViewModel`: Formatiert Wochentag (`EEEE`), Datum (locale-gerecht, z. B. `dd. MMMM yyyy` in DE bzw. `MMMM d, yyyy` in EN) und Uhrzeit (`HH:mm` / `h:mm a` je nach `TimeFormatMode` & Locale).
-  - `WeatherItem`: Zeigt je nach `TemperatureUnit` `°C` oder konvertiertes `°F`, nutzt für die Temperaturfarbe aber stets die normalisierte Celsius-Temperatur.
-  - `VgnDepartures`: Lokalisiert `Richtung` / `To`, `Linie` / `Line`, `Keine Abfahrten` / `No departures`, `jetzt` / `now`, `abgefahren` / `departed` und Zeitformat (`24h`/`12h`).
+- **Android string resources:**
+  - `app/src/main/res/values/strings.xml` (English default fallback)
+  - `app/src/main/res/values-de/strings.xml` (German)
+  - Live locale resolution in Compose UI via a `LocalizedResources` provider (`createConfigurationContext`) so language switches inside `ConfigDialog` take effect immediately without recreating the Activity.
+- **Formatting in widgets & ViewModels:**
+  - `DateTimeViewModel`: formats weekday (`EEEE`), date (locale-aware, e.g., `dd. MMMM yyyy` in DE / `MMMM d, yyyy` in EN), and time (`HH:mm` / `h:mm a` depending on `TimeFormatMode` & locale).
+  - `WeatherItem`: renders `°C` or converted `°F` per `TemperatureUnit`, while always computing temperature colors from normalized Celsius values.
+  - `VgnDepartures`: localizes `Richtung` / `To`, `Linie` / `Line`, `Keine Abfahrten` / `No departures`, `jetzt` / `now`, `abgefahren` / `departed`, and time format (`24h`/`12h`).
 
 ---
 
-## 3. Wetter: Umstellung auf Open-Meteo (ohne API-Key)
+## 3. Weather: Migration to Open-Meteo (No API Key)
 
-- **Entfernung der API-Key-Pflicht:**
-  - `WeatherRepository` nutzt ausschließlich:
+- **Removed mandatory API key:**
+  - `WeatherRepository` uses exclusively:
     - Geocoding: `https://geocoding-api.open-meteo.com/v1/search` (`name`, `count`, `language`)
     - Forecast: `https://api.open-meteo.com/v1/forecast` (`latitude`, `longitude`, `hourly=temperature_2m,precipitation_probability,weather_code,is_day`, `timezone=auto`, `forecast_days=2`)
-  - `hasValidWeatherConfig` prüft nur noch `weatherLat != null && weatherLon != null`.
-  - API-Key-Feld im `ConfigDialog` und OpenWeatherMap-Key-Prüfungen entfallen; `local.properties` / `BuildConfig.OPEN_WEATHER_API_KEY` werden für Wetter nicht mehr benötigt.
-- **Taktung (`WeatherForecastInterval`):**
-  - `THREE_HOURLY` (Standard: aktuelle Stunde + 3h-Schritte, bis zu 5 Slots wie bisher)
-  - `HOURLY` (aktuelle Stunde + 1h-Schritte)
-- **Icon- & Text-Mapping:**
-  - Alle bestehenden Wetter-Drawables (`day_clear`, `night_clear`, `day_partial_cloud`, `cloudy`, `day_rain`, `night_rain`, `rain_thunder`, `snow`, `mist`, `tornado`) bleiben über eine WMO-Code + `is_day`-Zuordnung in `WeatherIconMapper.kt` erhalten.
-  - WMO-Codes (`0..99`) werden zusätzlich auf lokalisierte String-Ressourcen (`strings.xml` DE/EN) gemappt.
+  - `hasValidWeatherConfig` only checks `weatherLat != null && weatherLon != null`.
+  - API key field in `ConfigDialog` and OpenWeatherMap key checks are removed; `local.properties` / `BuildConfig.OPEN_WEATHER_API_KEY` are no longer required for weather.
+- **Forecast step (`WeatherForecastInterval`):**
+  - `THREE_HOURLY` (default: current hour + 3h steps, up to 5 slots as before)
+  - `HOURLY` (current hour + 1h steps)
+- **Icon & label mapping:**
+  - All existing weather drawables (`day_clear`, `night_clear`, `day_partial_cloud`, `cloudy`, `day_rain`, `night_rain`, `rain_thunder`, `snow`, `mist`, `tornado`) remain mapped via WMO code + `is_day` in `WeatherIconMapper.kt`.
+  - WMO codes (`0..99`) also map to localized string resources (`strings.xml` DE/EN).
 
 ---
 
-## 4. ÖPNV: Parallelbetrieb Transitous (`api.transitous.org`) + VGN (`start.vag.de`)
+## 4. Transit: Parallel Support for Transitous (`api.transitous.org`) + VGN (`start.vag.de`)
 
-- **Provider-Auswahl (`TransitProvider`):**
-  - `TRANSITOUS` (Standard für neue Setups, weltweit)
-  - `VGN` (Regional-Provider für Nürnberg/Franken; automatischer Default für bestehende Konfigurationen mit gespeicherter `vgnStopId`)
-- **Transitous / MOTIS v2 Integration (`TransitousRepository` / `VgnRepository`):**
-  - Haltestellensuche: `GET https://api.transitous.org/api/v1/geocode?text=...&type=STOP` (inkl. Pflicht-`User-Agent: SmartMirrorAndroid/1.0 (+https://github.com/jendit/SmartMirrorAndroid)`).
-  - Abfahrten: `GET https://api.transitous.org/api/v1/stoptimes?stopId=...&n=60`
-  - Mapping auf das gemeinsame Abfahrtsmodell (`Abfahrt` / `TransitDeparture`):
+- **Provider selection (`TransitProvider`):**
+  - `TRANSITOUS` (default for new setups, worldwide)
+  - `VGN` (regional provider for Nuremberg/Franconia; automatic default for existing configs with a saved `vgnStopId`)
+- **Transitous / MOTIS v2 integration (`TransitousRepository` / `VgnRepository`):**
+  - Stop search: `GET https://api.transitous.org/api/v1/geocode?text=...&type=STOP` (with required `User-Agent: SmartMirrorAndroid/1.0 (+https://github.com/jendit/SmartMirrorAndroid)`).
+  - Departures: `GET https://api.transitous.org/api/v1/stoptimes?stopId=...&n=60`
+  - Mapping onto the shared departure model (`Abfahrt` / `TransitDeparture`):
     - `routeShortName` -> `Linienname`
-    - `headsign` (Fallback `tripTo.name`) -> `Richtungstext`
-    - `place.departure` (ISO UTC -> lokale Zeitzone) -> `AbfahrtszeitIst`
-    - `mode` (`BUS`, `TRAM`, `SUBWAY`, `SUBURBAN`, `REGIONAL_RAIL`, `HIGHSPEED_RAIL`, …) -> `Produkt` für bestehendes Icon-Mapping
-    - `directionId` / Zielgruppierung -> kompatibel zur Richtungsanzeige
-- **Richtungs- & Zielauswahl im `ConfigDialog`:**
-  - Wie bei VGN werden aus den aktuellen Abfahrten verfügbare **Linien** und **Ziele (`headsign`)** ermittelt.
-  - Über einen Ziel-Filter (`transitSelectedHeadsigns` bei Transitous bzw. `DirectionFilter` bei VGN) und die Gruppierung nach Ziel im Widget bleibt die kompakte 1- bis 2-Richtungs-Darstellung auf dem Spiegel erhalten.
-  - Attribution (`Open-Meteo` unter `CC BY 4.0` für nicht-kommerzielle Nutzung, `Transitous Sources` / `© OpenStreetMap` unter `ODbL` sowie `VAG / VGN`) erscheint mit klickbaren Links im jeweiligen Tab sowie gebündelt im Darstellungs-Tab des `ConfigDialog` – die Spiegelfläche bleibt komplett frei.
+    - `headsign` (fallback `tripTo.name`) -> `Richtungstext`
+    - `place.departure` (ISO UTC -> local timezone) -> `AbfahrtszeitIst`
+    - `mode` (`BUS`, `TRAM`, `SUBWAY`, `SUBURBAN`, `REGIONAL_RAIL`, `HIGHSPEED_RAIL`, …) -> `Produkt` for existing icon mapping
+    - `directionId` / destination grouping -> compatible with direction display
+- **Direction & destination filtering in `ConfigDialog`:**
+  - As with VGN, available **lines** and **destinations (`headsign`)** are extracted from current departures.
+  - A destination filter (`transitSelectedHeadsigns` for Transitous / `DirectionFilter` for VGN) and destination grouping keep the compact 1- to 2-direction layout on the mirror.
+  - Attributions (`Open-Meteo` under `CC BY 4.0` non-commercial, `Transitous Sources` / `© OpenStreetMap` under `ODbL`, and `VAG / VGN`) appear with clickable links in each respective tab and consolidated in the Display tab of `ConfigDialog` — keeping the mirror surface completely clean.
 
 ---
 
 ## 5. News: Tagesschau (DE) + Google News RSS (International)
 
-- **Quellen-Auswahl (`NewsSourceMode`):**
-  - `TAGESSCHAU` (bestehende API mit `regions` und `ressorts`)
-  - `GOOGLE_NEWS_RSS` (weltweite Google-News-RSS-Feeds mit wählbarer Edition/Sprache und Themen-Kategorien)
+- **Source selection (`NewsSourceMode`):**
+  - `TAGESSCHAU` (existing API with `regions` and `ressorts`)
+  - `GOOGLE_NEWS_RSS` (worldwide Google News RSS feeds with selectable edition/language and topic categories)
 - **Google News RSS (`GoogleNewsRssParser`):**
-  - Abruf über `https://news.google.com/rss` bzw. `https://news.google.com/rss/headlines/section/topic/<TOPIC>` mit Parametern `hl`, `gl`, `ceid` (z. B. `DE:de`, `AT:de`, `CH:de`, `US:en`, `GB:en`, `FR:fr`, `ES:es`, `IT:it`, `JP:ja`).
-  - Unterstützte Themen (`GoogleNewsTopic`): Top-Meldungen, Welt, Inland/National, Wirtschaft, Technologie, Wissenschaft, Sport, Unterhaltung, Gesundheit.
-  - Parsing via `XmlPullParser` (`<item>`: `title`, `pubDate`, `source`, `link`, `guid`):
-    - Entfernung des trailing `" - <Verlag>"`-Suffixes aus `<title>`, wenn es zu `<source>` passt (oder per letztem `" - "`-Split).
-    - Untertitel (`firstSentence`) wird sauber aus Verlag (`<source>`) und formatierter Uhrzeit/Datum gebildet.
-    - `NewsItem.kt` / `News.kt` rendern Google-News-RSS-Einträge nicht-fett (`FontWeight.Normal`) mit bis zu **2 Zeilen** Überschriftenumbruch (`66dp` Elementhöhe), während Tagesschau beim gewohnten 1-Zeilen-Titel + 2-Zeilen-Anreißer bleibt.
-    - RFC-1123-`pubDate` wird in ISO-8601 normalisiert, sodass `mergeAndDeduplicateNews` und Sortierung einheitlich funktionieren.
+  - Fetched from `https://news.google.com/rss` or `https://news.google.com/rss/headlines/section/topic/<TOPIC>` with `hl`, `gl`, `ceid` parameters (e.g., `DE:de`, `AT:de`, `CH:de`, `US:en`, `GB:en`, `FR:fr`, `ES:es`, `IT:it`, `JP:ja`).
+  - Supported topics (`GoogleNewsTopic`): Top Stories, World, National, Business, Technology, Science, Sports, Entertainment, Health.
+  - Parsed via `XmlPullParser` (`<item>`: `title`, `pubDate`, `source`, `link`, `guid`):
+    - Strips trailing `" - <Publisher>"` suffix from `<title>` when it matches `<source>` (or via final `" - "` split).
+    - Subtitle (`firstSentence`) is composed cleanly from publisher (`<source>`) and formatted time/date.
+    - `NewsItem.kt` / `News.kt` render Google News RSS entries non-bold (`FontWeight.Normal`) with up to **2 lines** of headline wrapping (`66dp` item height), while Tagesschau keeps its familiar 1-line title + 2-line teaser.
+    - RFC-1123 `pubDate` is normalized to ISO-8601 so `mergeAndDeduplicateNews` and sorting behave uniformly.
