@@ -13,8 +13,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Semantic Versioning (MAJOR.MINOR.PATCH); increment versionCode for every release/APK update.
-        versionCode = 5
-        versionName = "1.2.1"
+        versionCode = 6
+        versionName = "1.2.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
