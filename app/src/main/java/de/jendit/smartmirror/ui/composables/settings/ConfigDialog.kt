@@ -19,12 +19,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -278,8 +282,16 @@ fun ConfigDialogContent(
     val palette = LocalDialogPalette.current
     var selectedTab by rememberSaveable { mutableStateOf(ConfigTab.MODULES) }
     val dividerThickness = if (palette.isHighContrastBorder) 1.5.dp else 1.dp
+    // Separate system-bar/cutout insets from IME so edge-to-edge layouts never double-offset the
+    // footer above the keyboard while the scrollable form expands flush to the IME top edge.
+    val barAndCutoutInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    val isImeVisible = WindowInsets.isImeVisible
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding()
+    ) {
         val isCompactWidth = maxWidth < 500.dp
         val isCompactHeight = maxHeight < 480.dp
         val isCompact = isCompactWidth || isCompactHeight
@@ -320,7 +332,7 @@ fun ConfigDialogContent(
                     .fillMaxWidth()
                     .background(palette.header)
                     .windowInsetsPadding(
-                        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+                        barAndCutoutInsets.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
                     )
                     .padding(horizontal = horizontalPadding, vertical = headerVerticalPadding)
             ) {
@@ -373,7 +385,7 @@ fun ConfigDialogContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(palette.header)
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .windowInsetsPadding(barAndCutoutInsets.only(WindowInsetsSides.Horizontal))
             ) {
                 val tabsContent: @Composable () -> Unit = {
                     ConfigTab.entries.forEach { tab ->
@@ -440,7 +452,7 @@ fun ConfigDialogContent(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .windowInsetsPadding(barAndCutoutInsets.only(WindowInsetsSides.Horizontal))
                     .verticalScroll(rememberScrollState())
                     .padding(contentPadding)
             ) {
@@ -505,52 +517,54 @@ fun ConfigDialogContent(
                 }
             }
 
-            // Footer Actions
-            HorizontalDivider(thickness = dividerThickness, color = palette.border)
-            FlowRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(palette.header)
-                    .windowInsetsPadding(
-                        WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
-                    )
-                    .padding(
-                        horizontal = horizontalPadding.coerceAtLeast(20.dp),
-                        vertical = footerVerticalPadding
-                    ),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedButton(
-                    onClick = onCancel,
-                    contentPadding = buttonContentPadding,
-                    border = BorderStroke(dividerThickness, palette.border),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.primaryText),
-                    modifier = Modifier.testTag("ConfigCancelButton")
+            // Footer Actions (hidden while soft keyboard is visible to maximize input/result space)
+            if (!isImeVisible) {
+                HorizontalDivider(thickness = dividerThickness, color = palette.border)
+                FlowRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(palette.header)
+                        .windowInsetsPadding(
+                            barAndCutoutInsets.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
+                        )
+                        .padding(
+                            horizontal = horizontalPadding.coerceAtLeast(20.dp),
+                            vertical = footerVerticalPadding
+                        ),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = if (isFirstSetup) {
-                            localizedString(R.string.action_skip)
-                        } else {
-                            localizedString(R.string.action_cancel)
-                        },
-                        fontSize = buttonFontSize
-                    )
-                }
-                Button(
-                    onClick = onSave,
-                    contentPadding = buttonContentPadding,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.accent,
-                        contentColor = palette.onAccent
-                    ),
-                    modifier = Modifier.testTag("ConfigSaveButton")
-                ) {
-                    Text(
-                        text = localizedString(R.string.action_save_apply),
-                        fontSize = buttonFontSize,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    OutlinedButton(
+                        onClick = onCancel,
+                        contentPadding = buttonContentPadding,
+                        border = BorderStroke(dividerThickness, palette.border),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.primaryText),
+                        modifier = Modifier.testTag("ConfigCancelButton")
+                    ) {
+                        Text(
+                            text = if (isFirstSetup) {
+                                localizedString(R.string.action_skip)
+                            } else {
+                                localizedString(R.string.action_cancel)
+                            },
+                            fontSize = buttonFontSize
+                        )
+                    }
+                    Button(
+                        onClick = onSave,
+                        contentPadding = buttonContentPadding,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.accent,
+                            contentColor = palette.onAccent
+                        ),
+                        modifier = Modifier.testTag("ConfigSaveButton")
+                    ) {
+                        Text(
+                            text = localizedString(R.string.action_save_apply),
+                            fontSize = buttonFontSize,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
         }

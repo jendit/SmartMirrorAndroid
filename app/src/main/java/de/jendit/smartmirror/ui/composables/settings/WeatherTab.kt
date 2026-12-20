@@ -1,5 +1,6 @@
 package de.jendit.smartmirror.ui.composables.settings
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +12,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
@@ -20,8 +23,15 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -32,8 +42,9 @@ import de.jendit.smartmirror.data.settings.MirrorSettings
 import de.jendit.smartmirror.data.settings.WeatherForecastInterval
 import de.jendit.smartmirror.data.weather.GeocodingItem
 import de.jendit.smartmirror.utils.localizedString
+import kotlinx.coroutines.delay
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun WeatherTabContent(
     draft: MirrorSettings,
@@ -47,6 +58,28 @@ internal fun WeatherTabContent(
     onSelectLocation: (GeocodingItem) -> Unit
 ) {
     val palette = LocalDialogPalette.current
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val resultsRequester = remember { BringIntoViewRequester() }
+    var scrollToResultsPending by remember { mutableStateOf(false) }
+    val dismissKeyboard: () -> Unit = {
+        focusManager.clearFocus()
+        keyboardController?.hide()
+    }
+    val triggerSearch: () -> Unit = {
+        dismissKeyboard()
+        scrollToResultsPending = true
+        onSearch()
+    }
+
+    LaunchedEffect(scrollToResultsPending, isSearching, searchResults, errorMessage) {
+        if (!scrollToResultsPending || isSearching) return@LaunchedEffect
+        if (searchResults.isNotEmpty() || !errorMessage.isNullOrBlank()) {
+            delay(200)
+            resultsRequester.bringIntoView()
+            scrollToResultsPending = false
+        }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         SectionHeader(
@@ -129,14 +162,14 @@ internal fun WeatherTabContent(
                 placeholder = { Text(localizedString(R.string.weather_search_hint)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { onSearch() }),
+                keyboardActions = KeyboardActions(onSearch = { triggerSearch() }),
                 colors = configTextFieldColors(),
                 modifier = Modifier
                     .weight(1f)
                     .testTag("WeatherCityQueryInput")
             )
             Button(
-                onClick = onSearch,
+                onClick = triggerSearch,
                 enabled = !isSearching,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = palette.accent,
@@ -156,35 +189,45 @@ internal fun WeatherTabContent(
             }
         }
 
-        if (!errorMessage.isNullOrBlank()) {
-            Text(text = errorMessage, color = palette.errorText, fontSize = 14.sp)
-        }
+        if (!errorMessage.isNullOrBlank() || searchResults.isNotEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .bringIntoViewRequester(resultsRequester),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (!errorMessage.isNullOrBlank()) {
+                    Text(text = errorMessage, color = palette.errorText, fontSize = 14.sp)
+                }
 
-        if (searchResults.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = localizedString(R.string.weather_results_label),
-                    color = palette.secondaryText,
-                    fontSize = 13.sp
-                )
-                searchResults.forEach { item ->
-                    ConfigCard(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSelectLocation(item) }
-                    ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Text(
-                                text = item.displayLabel,
-                                color = palette.primaryText,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Medium
-                            )
-                            Text(
-                                text = localizedString(R.string.weather_coords_label, item.lat, item.lon),
-                                color = palette.secondaryText,
-                                fontSize = 12.sp
-                            )
+                if (searchResults.isNotEmpty()) {
+                    Text(
+                        text = localizedString(R.string.weather_results_label),
+                        color = palette.secondaryText,
+                        fontSize = 13.sp
+                    )
+                    searchResults.forEach { item ->
+                        ConfigCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    dismissKeyboard()
+                                    onSelectLocation(item)
+                                }
+                        ) {
+                            Column(modifier = Modifier.padding(14.dp)) {
+                                Text(
+                                    text = item.displayLabel,
+                                    color = palette.primaryText,
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
+                                Text(
+                                    text = localizedString(R.string.weather_coords_label, item.lat, item.lon),
+                                    color = palette.secondaryText,
+                                    fontSize = 12.sp
+                                )
+                            }
                         }
                     }
                 }

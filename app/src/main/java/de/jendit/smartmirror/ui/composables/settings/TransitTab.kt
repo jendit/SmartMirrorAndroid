@@ -1,6 +1,7 @@
 package de.jendit.smartmirror.ui.composables.settings
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
@@ -24,12 +27,15 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -43,8 +49,9 @@ import de.jendit.smartmirror.data.vgn.TransitousStop
 import de.jendit.smartmirror.data.vgn.VgnStop
 import de.jendit.smartmirror.utils.localizedString
 import de.jendit.smartmirror.viewmodel.VgnLineOption
+import kotlinx.coroutines.delay
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun TransitTabContent(
     draft: MirrorSettings,
@@ -68,8 +75,31 @@ internal fun TransitTabContent(
     onToggleHeadsign: (String) -> Unit
 ) {
     val palette = LocalDialogPalette.current
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val resultsRequester = remember { BringIntoViewRequester() }
+    var scrollToResultsPending by remember { mutableStateOf(false) }
+    val dismissKeyboard: () -> Unit = {
+        focusManager.clearFocus()
+        keyboardController?.hide()
+    }
+    val triggerSearch: () -> Unit = {
+        dismissKeyboard()
+        scrollToResultsPending = true
+        onSearch()
+    }
     var manualLineInput by remember { mutableStateOf("") }
     val isTransitous = draft.transitProvider == TransitProvider.TRANSITOUS
+    val hasSearchResults = (isTransitous && transitousResults.isNotEmpty()) || (!isTransitous && vgnResults.isNotEmpty())
+
+    LaunchedEffect(scrollToResultsPending, isSearching, hasSearchResults, transitousResults, vgnResults, errorMessage) {
+        if (!scrollToResultsPending || isSearching) return@LaunchedEffect
+        if (hasSearchResults || !errorMessage.isNullOrBlank()) {
+            delay(200)
+            resultsRequester.bringIntoView()
+            scrollToResultsPending = false
+        }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         SectionHeader(
@@ -137,14 +167,14 @@ internal fun TransitTabContent(
                 },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { onSearch() }),
+                keyboardActions = KeyboardActions(onSearch = { triggerSearch() }),
                 colors = configTextFieldColors(),
                 modifier = Modifier
                     .weight(1f)
                     .testTag("VgnStopQueryInput")
             )
             Button(
-                onClick = onSearch,
+                onClick = triggerSearch,
                 enabled = !isSearching,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = palette.accent,
@@ -164,77 +194,88 @@ internal fun TransitTabContent(
             }
         }
 
-        if (!errorMessage.isNullOrBlank()) {
-            Text(text = errorMessage, color = palette.errorText, fontSize = 14.sp)
-        }
-
-        if (isTransitous && transitousResults.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = localizedString(R.string.transit_results_label),
-                    color = palette.secondaryText,
-                    fontSize = 13.sp
-                )
-                transitousResults.take(10).forEach { stop ->
-                    ConfigCard(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSelectTransitousStop(stop) }
-                    ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Text(
-                                text = stop.name,
-                                color = palette.primaryText,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Medium
-                            )
-                            if (stop.subtitle.isNotBlank()) {
-                                Text(
-                                    text = stop.subtitle,
-                                    color = palette.secondaryText,
-                                    fontSize = 12.sp
-                                )
-                            }
-                        }
-                    }
+        if (!errorMessage.isNullOrBlank() || hasSearchResults) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .bringIntoViewRequester(resultsRequester),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (!errorMessage.isNullOrBlank()) {
+                    Text(text = errorMessage, color = palette.errorText, fontSize = 14.sp)
                 }
-            }
-        } else if (!isTransitous && vgnResults.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = localizedString(R.string.transit_results_label),
-                    color = palette.secondaryText,
-                    fontSize = 13.sp
-                )
-                vgnResults.take(10).forEach { stop ->
-                    ConfigCard(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSelectVgnStop(stop) }
-                    ) {
-                        Row(
+
+                if (isTransitous && transitousResults.isNotEmpty()) {
+                    Text(
+                        text = localizedString(R.string.transit_results_label),
+                        color = palette.secondaryText,
+                        fontSize = 13.sp
+                    )
+                    transitousResults.take(10).forEach { stop ->
+                        ConfigCard(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(14.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                                .clickable {
+                                    dismissKeyboard()
+                                    onSelectTransitousStop(stop)
+                                }
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(modifier = Modifier.padding(14.dp)) {
                                 Text(
-                                    text = stop.Haltestellenname,
+                                    text = stop.name,
                                     color = palette.primaryText,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Medium
                                 )
-                                val subtitleParts = buildList {
-                                    add("VGN #${stop.VGNKennung}")
-                                    if (!stop.Produkte.isNullOrBlank()) add(stop.Produkte)
+                                if (stop.subtitle.isNotBlank()) {
+                                    Text(
+                                        text = stop.subtitle,
+                                        color = palette.secondaryText,
+                                        fontSize = 12.sp
+                                    )
                                 }
-                                Text(
-                                    text = subtitleParts.joinToString(" · "),
-                                    color = palette.secondaryText,
-                                    fontSize = 12.sp
-                                )
+                            }
+                        }
+                    }
+                } else if (!isTransitous && vgnResults.isNotEmpty()) {
+                    Text(
+                        text = localizedString(R.string.transit_results_label),
+                        color = palette.secondaryText,
+                        fontSize = 13.sp
+                    )
+                    vgnResults.take(10).forEach { stop ->
+                        ConfigCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    dismissKeyboard()
+                                    onSelectVgnStop(stop)
+                                }
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stop.Haltestellenname,
+                                        color = palette.primaryText,
+                                        fontSize = 16.sp,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                    val subtitleParts = buildList {
+                                        add("VGN #${stop.VGNKennung}")
+                                        if (!stop.Produkte.isNullOrBlank()) add(stop.Produkte)
+                                    }
+                                    Text(
+                                        text = subtitleParts.joinToString(" · "),
+                                        color = palette.secondaryText,
+                                        fontSize = 12.sp
+                                    )
+                                }
                             }
                         }
                     }
@@ -298,6 +339,17 @@ internal fun TransitTabContent(
                 }
             }
 
+            val addManualLine: () -> Unit = {
+                val cleaned = manualLineInput.trim()
+                if (cleaned.isNotEmpty()) {
+                    if (cleaned !in selectedLines) {
+                        onToggleLine(cleaned)
+                    }
+                    manualLineInput = ""
+                }
+                dismissKeyboard()
+            }
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -308,19 +360,13 @@ internal fun TransitTabContent(
                     label = { Text(localizedString(R.string.transit_line_manual_label)) },
                     placeholder = { Text(localizedString(R.string.transit_line_manual_hint)) },
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { addManualLine() }),
                     colors = configTextFieldColors(),
                     modifier = Modifier.weight(1f)
                 )
                 OutlinedButton(
-                    onClick = {
-                        val cleaned = manualLineInput.trim()
-                        if (cleaned.isNotEmpty()) {
-                            if (cleaned !in selectedLines) {
-                                onToggleLine(cleaned)
-                            }
-                            manualLineInput = ""
-                        }
-                    },
+                    onClick = addManualLine,
                     border = BorderStroke(1.dp, palette.border),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.primaryText)
                 ) {
