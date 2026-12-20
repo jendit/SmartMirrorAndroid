@@ -742,4 +742,66 @@ class SmartMirrorComposeTest {
             saveBounds.top >= rootBounds.top && saveBounds.bottom <= rootBounds.bottom
         )
     }
+
+    @Test
+    fun configDialog_switchingTabs_resetsScrollPositionToTop() {
+        composeTestRule.setContent {
+            SmartMirrorTheme(darkTheme = true) {
+                Box(modifier = Modifier.size(width = 412.dp, height = 640.dp)) {
+                    ConfigDialogContent(
+                        draft = MirrorSettings(isConfigured = true),
+                        isFirstSetup = false,
+                        weatherQuery = "",
+                        weatherResults = emptyList(),
+                        isSearchingWeather = false,
+                        weatherError = null,
+                        vgnQuery = "",
+                        vgnResults = emptyList(),
+                        isSearchingVgn = false,
+                        vgnError = null,
+                        availableLines = emptyList(),
+                        isLoadingStopDetails = false,
+                        onUpdateDraft = {},
+                        onWeatherQueryChange = {},
+                        onSearchWeather = {},
+                        onSelectWeatherLocation = {},
+                        onVgnQueryChange = {},
+                        onSearchVgnStops = {},
+                        onSelectVgnStop = {},
+                        onSelectAllVgnLines = {},
+                        onToggleVgnLine = {},
+                        onToggleNewsRegion = {},
+                        onToggleNewsRessort = {},
+                        onCancel = {},
+                        onSave = {}
+                    )
+                }
+            }
+        }
+
+        // Scroll far down on the Display tab
+        composeTestRule.onNodeWithTag("ConfigTab_DISPLAY").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("DisplaySourcesAttributionCard").performScrollTo().assertIsDisplayed()
+
+        val scrollBeforeSwitch = composeTestRule.onNodeWithTag("ConfigTabScrollContainer")
+            .fetchSemanticsNode()
+            .config
+            .getOrNull(SemanticsProperties.VerticalScrollAxisRange)
+            ?.value
+            ?.invoke() ?: 0f
+        assertTrue("Expected Display tab to be scrolled down before switching tabs", scrollBeforeSwitch > 0f)
+
+        // Switching to another tab must reset scroll position back to 0 (top of list)
+        composeTestRule.onNodeWithTag("ConfigTab_MODULES").performClick()
+        composeTestRule.waitForIdle()
+
+        val scrollAfterSwitch = composeTestRule.onNodeWithTag("ConfigTabScrollContainer")
+            .fetchSemanticsNode()
+            .config
+            .getOrNull(SemanticsProperties.VerticalScrollAxisRange)
+            ?.value
+            ?.invoke() ?: -1f
+        assertEquals(0f, scrollAfterSwitch, 0.5f)
+    }
 }

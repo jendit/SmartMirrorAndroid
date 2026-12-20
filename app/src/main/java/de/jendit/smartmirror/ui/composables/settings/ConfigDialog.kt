@@ -30,7 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -447,13 +447,15 @@ fun ConfigDialogContent(
                 }
             }
 
-            // Scrollable Content Area
+            // Scrollable Content Area (fresh ScrollState per tab so switching tabs always starts at the top)
+            val tabScrollState = remember(selectedTab) { ScrollState(0) }
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .windowInsetsPadding(barAndCutoutInsets.only(WindowInsetsSides.Horizontal))
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(tabScrollState)
+                    .testTag("ConfigTabScrollContainer")
                     .padding(contentPadding)
             ) {
                 when (selectedTab) {
