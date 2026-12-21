@@ -39,11 +39,20 @@
   - **`"Google Pixel 10 Pro (Android 17)"`** (CLI AVD ID: `SmartMirror_Pixel10Pro`, Android 17 / API 37.0) – compact punch-hole smartphone test AVD.
 - **Physical Smart Mirror (Raspberry Pi 4 / `lineage_rpi4`):**
   - Discoverable on the local network via `adb mdns services` (`adb connect <host>:<port>`). Runs **`droidVNC-NG`** on port `5900` (with `PROJECT_MEDIA` & `InputService` granted and auto-start on boot enabled), which avoids the heavy CPU lag of software-encoded `scrcpy` on the Pi 4.
-  - **Mandatory Rule:** Whenever establishing an ADB connection to the Smart Mirror (Pi 4), **always** immediately start **Remmina** right alongside it as a background daemon using the scaled Smart Mirror profile (updating `server=<host>:5900` if the LAN IP changed):
-    `flatpak run org.remmina.Remmina -c ~/.var/app/org.remmina.Remmina/data/remmina/smartmirror.remmina`
 
 ## Development Diary (`devDiary/`) – Mandatory Workflow Rule
 - Always maintain the project's development diary in `devDiary/` (**strictly in English**):
   - For each new feature branch or milestone, create a subfolder `devDiary/YYYYMMDD_<name>/` (or update the existing folder when continuing work on that branch) and add it to `devDiary/README.md`.
   - Write all dev diary documents (`implementation_plan.md`, `tasks.md`, `walkthrough.md`, and `devDiary/README.md` entries) strictly in **English** so the public open-source repository stays consistent. Only verbatim localized copy (e.g., `de-DE` Play Store listing text inside fenced blocks) may remain in another language.
   - Persist and update the feature's Markdown development documents (plus any embedded screenshots using relative repo links) inside that folder before wrapping up work.
+
+## GitHub Workflow: Issues, Milestones, Board & Commits
+- **Issues & Labels:** Track concrete bugs (`bug`) and actionable features (`enhancement`) in GitHub Issues (keep rough brainstorming in external project notes). Use the `in-review` label for issues implemented on a branch/PR awaiting merge or testing. Keep issues **open** until the PR is merged into `main`.
+- **Milestones (Release Targets):** Use one milestone per planned SemVer release (e.g., `v1.2.2`, `v1.3.0`), keeping only 1–2 active milestones at a time without artificial due dates. Leave unscheduled backlog items without a milestone.
+- **Project Board (`Smart Mirror Roadmap`):** Track status on `https://github.com/users/jendit/projects/1` with columns `Backlog` → `In Progress` → `In Review / Testing` → `Done` (move implemented branch issues out of `Backlog` to `In Review / Testing`; GitHub moves them to `Done` on merge/close).
+- **Branching, Commits & Versioning:**
+  - Always run `git fetch origin` and sync the local base branch (`main`) before creating a new branch.
+  - Keep commits logically split (one commit per bugfix referencing `Fixes #<num>`, plus dedicated documentation/diary commits).
+  - Bump `versionCode` and `versionName` (SemVer) normally as the final commit before merging/tagging a release (or earlier only when distinguishing test APKs on physical devices).
+  - Prefer **Create a merge commit** (or **Rebase and merge**) when commits are already cleanly split; if squashing, retain every `Fixes #<num>` in the final commit message so GitHub auto-closes all linked issues.
+  - When updating `build.gradle.kts` version numbers, run `./gradlew clean testDebugUnitTest` so inlined `BuildConfig.VERSION_NAME` default parameters (e.g., in `TransitousRepository`) recompile cleanly.
