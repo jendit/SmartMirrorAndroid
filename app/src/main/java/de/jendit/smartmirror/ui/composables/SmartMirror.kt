@@ -1,13 +1,19 @@
 package de.jendit.smartmirror.ui.composables
 
 import android.content.res.Configuration
+import android.os.Build
+import android.view.RoundedCorner
+import android.view.View
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,10 +22,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -30,9 +39,14 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import kotlin.math.ceil
+import kotlin.math.sqrt
 import de.jendit.smartmirror.data.settings.InMemorySettingsRepository
 import de.jendit.smartmirror.data.settings.MirrorModuleId
 import de.jendit.smartmirror.data.settings.MirrorSettings
@@ -64,6 +78,109 @@ data class RowCellPlan(
     val modules: List<MirrorModuleId>,
     val expandFullRowWidth: Boolean
 )
+
+data class SafeEdgeInsetsPx(
+    val left: Int = 0,
+    val top: Int = 0,
+    val right: Int = 0,
+    val bottom: Int = 0
+)
+
+/**
+ * Computes safe edge padding (in pixels) by taking the maximum of display cutout insets and
+ * circular rounded-corner clearance per edge, then adding [minPaddingPx] so rectangular widgets
+ * keep the same visual breathing room from curved glass/cutouts as from straight monitor edges.
+ */
+internal fun computeSafeEdgeInsetsPx(
+    minPaddingPx: Int,
+    cutoutLeftPx: Int = 0,
+    cutoutTopPx: Int = 0,
+    cutoutRightPx: Int = 0,
+    cutoutBottomPx: Int = 0,
+    topLeftRadiusPx: Int = 0,
+    topRightRadiusPx: Int = 0,
+    bottomLeftRadiusPx: Int = 0,
+    bottomRightRadiusPx: Int = 0
+): SafeEdgeInsetsPx {
+    val cornerFactor = 1.0 - (1.0 / sqrt(2.0)) // ≈ 0.2929
+    val topLeftInset = ceil(topLeftRadiusPx.coerceAtLeast(0) * cornerFactor).toInt()
+    val topRightInset = ceil(topRightRadiusPx.coerceAtLeast(0) * cornerFactor).toInt()
+    val bottomLeftInset = ceil(bottomLeftRadiusPx.coerceAtLeast(0) * cornerFactor).toInt()
+    val bottomRightInset = ceil(bottomRightRadiusPx.coerceAtLeast(0) * cornerFactor).toInt()
+
+    return SafeEdgeInsetsPx(
+        left = maxOf(cutoutLeftPx.coerceAtLeast(0), topLeftInset, bottomLeftInset) + minPaddingPx,
+        top = maxOf(cutoutTopPx.coerceAtLeast(0), topLeftInset, topRightInset) + minPaddingPx,
+        right = maxOf(cutoutRightPx.coerceAtLeast(0), topRightInset, bottomRightInset) + minPaddingPx,
+        bottom = maxOf(cutoutBottomPx.coerceAtLeast(0), bottomLeftInset, bottomRightInset) + minPaddingPx
+    )
+}
+
+@Composable
+private fun rememberMirrorSafePadding(): PaddingValues {
+    val density = LocalDensity.current
+    val layoutDirection = LocalLayoutDirection.current
+    val view = LocalView.current
+    var layoutTick by remember(view) { mutableIntStateOf(0) }
+
+    DisposableEffect(view) {
+        val listener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            layoutTick++
+        }
+        view.addOnLayoutChangeListener(listener)
+        onDispose { view.removeOnLayoutChangeListener(listener) }
+    }
+
+    val cutout = WindowInsets.displayCutout
+    val cutoutLeftPx = cutout.getLeft(density, layoutDirection)
+    val cutoutTopPx = cutout.getTop(density)
+    val cutoutRightPx = cutout.getRight(density, layoutDirection)
+    val cutoutBottomPx = cutout.getBottom(density)
+    val minPaddingPx = with(density) { 5.dp.roundToPx() }
+
+    val safeInsetsPx = remember(
+        view,
+        layoutTick,
+        minPaddingPx,
+        cutoutLeftPx,
+        cutoutTopPx,
+        cutoutRightPx,
+        cutoutBottomPx
+    ) {
+        var topLeftRadius = 0
+        var topRightRadius = 0
+        var bottomLeftRadius = 0
+        var bottomRightRadius = 0
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            view.rootWindowInsets?.let { insets ->
+                topLeftRadius = insets.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius ?: 0
+                topRightRadius = insets.getRoundedCorner(RoundedCorner.POSITION_TOP_RIGHT)?.radius ?: 0
+                bottomLeftRadius = insets.getRoundedCorner(RoundedCorner.POSITION_BOTTOM_LEFT)?.radius ?: 0
+                bottomRightRadius = insets.getRoundedCorner(RoundedCorner.POSITION_BOTTOM_RIGHT)?.radius ?: 0
+            }
+        }
+        computeSafeEdgeInsetsPx(
+            minPaddingPx = minPaddingPx,
+            cutoutLeftPx = cutoutLeftPx,
+            cutoutTopPx = cutoutTopPx,
+            cutoutRightPx = cutoutRightPx,
+            cutoutBottomPx = cutoutBottomPx,
+            topLeftRadiusPx = topLeftRadius,
+            topRightRadiusPx = topRightRadius,
+            bottomLeftRadiusPx = bottomLeftRadius,
+            bottomRightRadiusPx = bottomRightRadius
+        )
+    }
+
+    return with(density) {
+        PaddingValues.Absolute(
+            left = safeInsetsPx.left.toDp(),
+            top = safeInsetsPx.top.toDp(),
+            right = safeInsetsPx.right.toDp(),
+            bottom = safeInsetsPx.bottom.toDp()
+        )
+    }
+}
 
 fun buildActiveZoneMap(settings: MirrorSettings): Map<WidgetZone, List<MirrorModuleId>> {
     val activeModules = MirrorModuleId.entries.filter { settings.isModuleEnabled(it) }
@@ -188,11 +305,12 @@ fun SmartMirror(
 
         // Foreground layer: 3x3 responsive zone grid; non-interactive containers pass empty-space touches through
         val activeRowCount = listOf(topCells, middleCells, bottomCells).count { it.isNotEmpty() }
+        val safeContentPadding = rememberMirrorSafePadding()
 
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(all = 5.dp)
+                .padding(safeContentPadding)
         ) {
             when {
                 activeRowCount == 0 -> Unit
