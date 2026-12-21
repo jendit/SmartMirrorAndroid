@@ -30,7 +30,11 @@
 - **`app/src/main/java/de/jendit/smartmirror/ui/composables/settings/ConfigDialog.kt`:** Replaced the shared `rememberScrollState()` with `remember(selectedTab) { ScrollState(0) }` (and tagged `ConfigTabScrollContainer`) so switching to another tab always renders from the top of the list on the very first frame.
 - **`app/src/androidTest/java/de/jendit/smartmirror/ui/composables/SmartMirrorComposeTest.kt`:** Added `configDialog_switchingTabs_resetsScrollPositionToTop` verifying that scrolling down in `Display` and switching to `Modules` resets `VerticalScrollAxisRange.value` to `0f`.
 
-### 4. Versioning
+### 4. Rounded Corners & Display Cutout Safe Padding on Main Screen (Issue [#9](https://github.com/jendit/SmartMirrorAndroid/issues/9))
+- **`app/src/main/java/de/jendit/smartmirror/ui/composables/SmartMirror.kt`:** Added `computeSafeEdgeInsetsPx` and `rememberMirrorSafePadding()` combining `WindowInsets.displayCutout` and Android 12+ (`API 31+`) `RoundedCorner` radii (`ceil(radius * (1 - 1 / sqrt(2)))`) with the existing `5.dp` margin using `PaddingValues.Absolute`. Rectangular monitors without cutouts/rounded corners remain unchanged at `5.dp`, and `EmptyMirrorBackground` stays full-screen edge-to-edge.
+- **`app/src/test/java/de/jendit/smartmirror/ui/composables/SmartMirrorSafeInsetsTest.kt`:** Added 4 unit tests covering square monitors, equal rounded corners (including curve-clearance geometry), display cutouts taking precedence, and asymmetric/negative inputs.
+
+### 5. Versioning
 - **`app/build.gradle.kts`:** Bumped `versionCode` from `5` to `6` and `versionName` from `"1.2.1"` to `"1.2.2"` for the patch release.
 
 ## Verification
