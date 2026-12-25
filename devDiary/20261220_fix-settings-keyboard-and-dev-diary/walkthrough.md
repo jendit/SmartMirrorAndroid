@@ -39,7 +39,10 @@
 - **`DisplayTab.kt` & `strings.xml` (EN/DE):** Added a *Screen Edge Padding (Overscan)* card with uniform `− 2 dp` / `+ 2 dp` steppers, slider, reset button (`5 dp`), and an expandable *Adjust edges individually* toggle for per-edge sliders.
 - **`SmartMirror.kt`:** Integrated per-edge custom padding cleanly into `computeSafeEdgeInsetsPx` / `rememberMirrorSafePadding()` (respecting RTL `start`/`end` mapping) on top of automatic cutout and rounded-corner clearance from `#9`.
 
-### 6. Versioning
+### 6. Temporary Settings Button on Touch or Pointer Hover (Issue [#12](https://github.com/jendit/SmartMirrorAndroid/issues/12))
+- **`SmartMirror.kt` & `res/drawable/ic_settings.xml`:** Added a non-consuming `PointerEventPass.Initial` listener detecting `Press`, `Move`, and `Enter` events to reveal a subtle bottom-end **Settings** pill (theme-aware via `dialogPalette`, auto-hiding after `4 s` of inactivity via `SETTINGS_BUTTON_TIMEOUT_MS`). Uses smooth fade on `DARK`/`LIGHT` and instant show/hide without alpha fades when `enableAnimations == false` (`E_INK`). Existing empty-area long-press, `widgetPointerShield`, and keyboard shortcuts (`S`, `M`, `Menu`) remain unchanged.
+
+### 7. Versioning
 - **`app/build.gradle.kts`:** Bumped `versionCode` from `5` to `6` and `versionName` from `"1.2.1"` to `"1.2.2"` for the patch release.
 
 ## Verification

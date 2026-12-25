@@ -155,6 +155,8 @@
     <string name="display_padding_bottom">Unten: %1$d dp</string>
     <string name="display_padding_start">Links / Start: %1$d dp</string>
     <string name="display_padding_end">Rechts / Ende: %1$d dp</string>
+    <string name="action_open_settings">Einstellungen</string>
+    <string name="action_open_settings_cd">Einstellungen öffnen</string>
     <string name="display_refresh_title">Aktualisierungsraten &amp; E-Ink-Optimierung</string>
     <string name="display_refresh_subtitle">Wähle ein Schnellwahl-Profil oder passe Display-Refresh und Datenabrufe getrennt an.</string>
     <string name="display_ui_refresh_title">Display- &amp; UI-Aktualisierungstakt</string>

@@ -29,6 +29,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import de.jendit.smartmirror.BuildConfig
@@ -803,5 +804,54 @@ class SmartMirrorComposeTest {
             ?.value
             ?.invoke() ?: -1f
         assertEquals(0f, scrollAfterSwitch, 0.5f)
+    }
+
+    @Test
+    fun floatingSettingsButton_hiddenWhenIdle_appearsOnTouch_opensDialog_andAutoHides() {
+        composeTestRule.mainClock.autoAdvance = false
+        val settingsRepo = InMemorySettingsRepository(
+            MirrorSettings(isConfigured = true, enableAnimations = false)
+        )
+        val settingsVm = SettingsViewModel(settingsRepo, WeatherRepository(), VgnRepository())
+
+        composeTestRule.setContent {
+            SmartMirrorTheme(darkTheme = true) {
+                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    SmartMirror(
+                        dateTimeViewModel = DateTimeViewModel(mockTimeProvider),
+                        newsViewModel = MockNewsViewModel(),
+                        weatherViewModel = MockWeatherViewModel(),
+                        vgnViewModel = MockVgnViewModel(),
+                        settingsViewModel = settingsVm
+                    )
+                }
+            }
+        }
+
+        // Hidden by default so mirror surface remains completely unobstructed
+        composeTestRule.onAllNodesWithTag("FloatingSettingsButton").assertCountEquals(0)
+
+        // Touching the mirror reveals the temporary settings button
+        composeTestRule.onNodeWithTag("EmptyMirrorBackground").performTouchInput {
+            click(Offset(width * 0.5f, height * 0.5f))
+        }
+        composeTestRule.mainClock.advanceTimeBy(100)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("FloatingSettingsButton").assertIsDisplayed()
+
+        // After inactivity timeout it hides automatically
+        composeTestRule.mainClock.advanceTimeBy(SETTINGS_BUTTON_TIMEOUT_MS + 200)
+        composeTestRule.waitForIdle()
+        composeTestRule.onAllNodesWithTag("FloatingSettingsButton").assertCountEquals(0)
+
+        // Touch again and click the floating button to open ConfigDialog
+        composeTestRule.onNodeWithTag("EmptyMirrorBackground").performTouchInput {
+            click(Offset(width * 0.5f, height * 0.5f))
+        }
+        composeTestRule.mainClock.advanceTimeBy(100)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("FloatingSettingsButton").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("ConfigDialogTitle").assertIsDisplayed()
     }
 }
