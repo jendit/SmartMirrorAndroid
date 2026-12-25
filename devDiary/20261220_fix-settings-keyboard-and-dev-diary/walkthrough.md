@@ -34,7 +34,12 @@
 - **`app/src/main/java/de/jendit/smartmirror/ui/composables/SmartMirror.kt`:** Added `computeSafeEdgeInsetsPx` and `rememberMirrorSafePadding()` combining `WindowInsets.displayCutout` and Android 12+ (`API 31+`) `RoundedCorner` radii (`ceil(radius * (1 - 1 / sqrt(2)))`) with the existing `5.dp` margin using `PaddingValues.Absolute`. Rectangular monitors without cutouts/rounded corners remain unchanged at `5.dp`, and `EmptyMirrorBackground` stays full-screen edge-to-edge.
 - **`app/src/test/java/de/jendit/smartmirror/ui/composables/SmartMirrorSafeInsetsTest.kt`:** Added 4 unit tests covering square monitors, equal rounded corners (including curve-clearance geometry), display cutouts taking precedence, and asymmetric/negative inputs.
 
-### 5. Versioning
+### 5. Custom Screen Edge Padding / Overscan Setting (Issue [#11](https://github.com/jendit/SmartMirrorAndroid/issues/11))
+- **`MirrorSettings.kt` & `SettingsRepository.kt`:** Added `customPaddingTopDp`, `customPaddingBottomDp`, `customPaddingStartDp`, and `customPaddingEndDp` (clamped `0..64 dp`, default `5 dp`, backward-compatible) with `hasUniformScreenPadding` and `withUniformScreenPadding(dp)`.
+- **`DisplayTab.kt` & `strings.xml` (EN/DE):** Added a *Screen Edge Padding (Overscan)* card with uniform `− 2 dp` / `+ 2 dp` steppers, slider, reset button (`5 dp`), and an expandable *Adjust edges individually* toggle for per-edge sliders.
+- **`SmartMirror.kt`:** Integrated per-edge custom padding cleanly into `computeSafeEdgeInsetsPx` / `rememberMirrorSafePadding()` (respecting RTL `start`/`end` mapping) on top of automatic cutout and rounded-corner clearance from `#9`.
+
+### 6. Versioning
 - **`app/build.gradle.kts`:** Bumped `versionCode` from `5` to `6` and `versionName` from `"1.2.1"` to `"1.2.2"` for the patch release.
 
 ## Verification

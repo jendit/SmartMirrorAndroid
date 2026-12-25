@@ -68,6 +68,10 @@ object MirrorPreferenceKeys {
 
     val THEME_MODE = stringPreferencesKey("theme_mode")
     val SCREEN_ORIENTATION = stringPreferencesKey("screen_orientation")
+    val CUSTOM_PADDING_TOP_DP = intPreferencesKey("custom_padding_top_dp")
+    val CUSTOM_PADDING_BOTTOM_DP = intPreferencesKey("custom_padding_bottom_dp")
+    val CUSTOM_PADDING_START_DP = intPreferencesKey("custom_padding_start_dp")
+    val CUSTOM_PADDING_END_DP = intPreferencesKey("custom_padding_end_dp")
 
     val WEATHER_ZONE = stringPreferencesKey("weather_zone")
     val WEATHER_ORDER = intPreferencesKey("weather_order")
@@ -169,6 +173,14 @@ fun Preferences.toMirrorSettings(
             .coerceIn(1, 5),
         themeMode = enumOrDefault(MirrorPreferenceKeys.THEME_MODE, defaults.themeMode),
         screenOrientation = enumOrDefault(MirrorPreferenceKeys.SCREEN_ORIENTATION, defaults.screenOrientation),
+        customPaddingTopDp = (this[MirrorPreferenceKeys.CUSTOM_PADDING_TOP_DP] ?: defaults.customPaddingTopDp)
+            .coerceIn(MirrorSettings.MIN_SCREEN_PADDING_DP, MirrorSettings.MAX_SCREEN_PADDING_DP),
+        customPaddingBottomDp = (this[MirrorPreferenceKeys.CUSTOM_PADDING_BOTTOM_DP] ?: defaults.customPaddingBottomDp)
+            .coerceIn(MirrorSettings.MIN_SCREEN_PADDING_DP, MirrorSettings.MAX_SCREEN_PADDING_DP),
+        customPaddingStartDp = (this[MirrorPreferenceKeys.CUSTOM_PADDING_START_DP] ?: defaults.customPaddingStartDp)
+            .coerceIn(MirrorSettings.MIN_SCREEN_PADDING_DP, MirrorSettings.MAX_SCREEN_PADDING_DP),
+        customPaddingEndDp = (this[MirrorPreferenceKeys.CUSTOM_PADDING_END_DP] ?: defaults.customPaddingEndDp)
+            .coerceIn(MirrorSettings.MIN_SCREEN_PADDING_DP, MirrorSettings.MAX_SCREEN_PADDING_DP),
         weatherZone = enumOrDefault(MirrorPreferenceKeys.WEATHER_ZONE, defaults.weatherZone),
         weatherOrder = (this[MirrorPreferenceKeys.WEATHER_ORDER] ?: defaults.weatherOrder).coerceIn(0, 10),
         clockZone = enumOrDefault(MirrorPreferenceKeys.CLOCK_ZONE, defaults.clockZone),
@@ -250,6 +262,14 @@ fun MutablePreferences.writeMirrorSettings(settings: MirrorSettings) {
 
     this[MirrorPreferenceKeys.THEME_MODE] = settings.themeMode.name
     this[MirrorPreferenceKeys.SCREEN_ORIENTATION] = settings.screenOrientation.name
+    this[MirrorPreferenceKeys.CUSTOM_PADDING_TOP_DP] = settings.customPaddingTopDp
+        .coerceIn(MirrorSettings.MIN_SCREEN_PADDING_DP, MirrorSettings.MAX_SCREEN_PADDING_DP)
+    this[MirrorPreferenceKeys.CUSTOM_PADDING_BOTTOM_DP] = settings.customPaddingBottomDp
+        .coerceIn(MirrorSettings.MIN_SCREEN_PADDING_DP, MirrorSettings.MAX_SCREEN_PADDING_DP)
+    this[MirrorPreferenceKeys.CUSTOM_PADDING_START_DP] = settings.customPaddingStartDp
+        .coerceIn(MirrorSettings.MIN_SCREEN_PADDING_DP, MirrorSettings.MAX_SCREEN_PADDING_DP)
+    this[MirrorPreferenceKeys.CUSTOM_PADDING_END_DP] = settings.customPaddingEndDp
+        .coerceIn(MirrorSettings.MIN_SCREEN_PADDING_DP, MirrorSettings.MAX_SCREEN_PADDING_DP)
 
     this[MirrorPreferenceKeys.WEATHER_ZONE] = settings.weatherZone.name
     this[MirrorPreferenceKeys.WEATHER_ORDER] = settings.weatherOrder

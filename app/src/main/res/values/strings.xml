@@ -147,6 +147,14 @@
     <string name="display_orientation_subtitle">Force portrait or landscape (including 180° rotation) when needed, ideal for Raspberry Pi, HDMI monitors, or fixed wall mounts.</string>
     <string name="display_font_scale_title">Global Font &amp; Icon Scaling</string>
     <string name="display_font_scale_subtitle">Scales all text, icons, and row heights proportionally (default: 100%).</string>
+    <string name="display_padding_title">Screen Edge Padding (Overscan)</string>
+    <string name="display_padding_subtitle">Add extra margin to keep widgets clear of mirror frames or bezels. Combined with automatic cutout and rounded-corner insets (default: 5 dp).</string>
+    <string name="display_padding_reset">Reset to 5 dp</string>
+    <string name="display_padding_per_edge">Adjust edges individually</string>
+    <string name="display_padding_top">Top: %1$d dp</string>
+    <string name="display_padding_bottom">Bottom: %1$d dp</string>
+    <string name="display_padding_start">Left / Start: %1$d dp</string>
+    <string name="display_padding_end">Right / End: %1$d dp</string>
     <string name="display_refresh_title">Refresh Rates &amp; E-Ink Optimization</string>
     <string name="display_refresh_subtitle">Pick a quick profile or customize UI refresh and data fetch intervals separately.</string>
     <string name="display_ui_refresh_title">Display &amp; UI Refresh Rate</string>

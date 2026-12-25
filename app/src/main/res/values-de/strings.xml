@@ -147,6 +147,14 @@
     <string name="display_orientation_subtitle">Erzwingt bei Bedarf Hoch- oder Querformat (inkl. 180°-Drehung), ideal für Raspberry Pi, HDMI-Monitore oder Wandgehäuse.</string>
     <string name="display_font_scale_title">Globale Schrift- &amp; Icon-Skalierung</string>
     <string name="display_font_scale_subtitle">Skaliert sämtliche Texte, Icons und Zeilenhöhen proportional (Standard: 100 %).</string>
+    <string name="display_padding_title">Bildschirmränder (Overscan-Abstand)</string>
+    <string name="display_padding_subtitle">Zusätzlicher Randabstand, falls ein Spiegelrahmen Teile des Displays überdeckt. Wird mit automatischen Cutout-/Rundungs-Abständen kombiniert (Standard: 5 dp).</string>
+    <string name="display_padding_reset">Auf 5 dp zurücksetzen</string>
+    <string name="display_padding_per_edge">Ränder einzeln anpassen</string>
+    <string name="display_padding_top">Oben: %1$d dp</string>
+    <string name="display_padding_bottom">Unten: %1$d dp</string>
+    <string name="display_padding_start">Links / Start: %1$d dp</string>
+    <string name="display_padding_end">Rechts / Ende: %1$d dp</string>
     <string name="display_refresh_title">Aktualisierungsraten &amp; E-Ink-Optimierung</string>
     <string name="display_refresh_subtitle">Wähle ein Schnellwahl-Profil oder passe Display-Refresh und Datenabrufe getrennt an.</string>
     <string name="display_ui_refresh_title">Display- &amp; UI-Aktualisierungstakt</string>

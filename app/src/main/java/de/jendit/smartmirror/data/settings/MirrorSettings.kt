@@ -219,6 +219,12 @@ data class MirrorSettings(
     val themeMode: MirrorThemeMode = MirrorThemeMode.DARK,
     val screenOrientation: ScreenOrientationMode = ScreenOrientationMode.SYSTEM,
 
+    // Custom Screen Edge Padding / Overscan (dp, added on top of automatic cutout/rounded-corner clearance)
+    val customPaddingTopDp: Int = DEFAULT_SCREEN_PADDING_DP,
+    val customPaddingBottomDp: Int = DEFAULT_SCREEN_PADDING_DP,
+    val customPaddingStartDp: Int = DEFAULT_SCREEN_PADDING_DP,
+    val customPaddingEndDp: Int = DEFAULT_SCREEN_PADDING_DP,
+
     // 3x3 Widget Positioning & Stacking Order (Defaults match original SmartMirror layout 1:1)
     val weatherZone: WidgetZone = WidgetZone.TOP_START,
     val weatherOrder: Int = 0,
@@ -274,6 +280,21 @@ data class MirrorSettings(
 
     val normalizedGlobalFontScale: Float
         get() = ((globalFontScale * 20f).roundToInt() / 20f).coerceIn(MIN_FONT_SCALE, MAX_FONT_SCALE)
+
+    val hasUniformScreenPadding: Boolean
+        get() = customPaddingTopDp == customPaddingBottomDp &&
+            customPaddingTopDp == customPaddingStartDp &&
+            customPaddingTopDp == customPaddingEndDp
+
+    fun withUniformScreenPadding(dp: Int): MirrorSettings {
+        val clamped = dp.coerceIn(MIN_SCREEN_PADDING_DP, MAX_SCREEN_PADDING_DP)
+        return copy(
+            customPaddingTopDp = clamped,
+            customPaddingBottomDp = clamped,
+            customPaddingStartDp = clamped,
+            customPaddingEndDp = clamped
+        )
+    }
 
     fun effectiveScaleFor(widgetScale: WidgetSizeScale): Float {
         return (normalizedGlobalFontScale * widgetScale.factor).coerceIn(0.65f, 1.85f)
@@ -368,6 +389,9 @@ data class MirrorSettings(
     companion object {
         const val MIN_FONT_SCALE = 0.75f
         const val MAX_FONT_SCALE = 1.50f
+        const val MIN_SCREEN_PADDING_DP = 0
+        const val MAX_SCREEN_PADDING_DP = 64
+        const val DEFAULT_SCREEN_PADDING_DP = 5
 
         private const val DEV_DEFAULT_WEATHER_CITY = "Nürnberg, Bayern, DE"
         private const val DEV_DEFAULT_WEATHER_LAT = 49.4521

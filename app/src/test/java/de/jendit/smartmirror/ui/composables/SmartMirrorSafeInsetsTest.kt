@@ -72,4 +72,26 @@ class SmartMirrorSafeInsetsTest {
         assertEquals(5, insets.right)
         assertEquals(5, insets.bottom)
     }
+
+    @Test
+    fun perEdgeCustomPadding_combinesCleanlyWithCutoutAndRoundedCorners() {
+        val insets = computeSafeEdgeInsetsPx(
+            minPaddingPx = 0,
+            cutoutTopPx = 60,
+            topLeftRadiusPx = 100,
+            topRightRadiusPx = 100,
+            bottomLeftRadiusPx = 100,
+            bottomRightRadiusPx = 100,
+            minPaddingLeftPx = 10,
+            minPaddingTopPx = 20,
+            minPaddingRightPx = 30,
+            minPaddingBottomPx = 40
+        )
+
+        // Corner clearance = ceil(100 * (1 - 1/sqrt(2))) = 30
+        assertEquals(40, insets.left)   // 30 + 10
+        assertEquals(80, insets.top)    // max(60, 30) + 20
+        assertEquals(60, insets.right)  // 30 + 30
+        assertEquals(70, insets.bottom) // 30 + 40
+    }
 }

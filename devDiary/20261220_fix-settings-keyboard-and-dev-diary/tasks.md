@@ -16,3 +16,4 @@
 - [x] Bump app version to `1.2.2` (`versionCode = 6`)
 - [x] Reset `ConfigDialog` tab scroll position to top when switching tabs (tester feedback) and add `configDialog_switchingTabs_resetsScrollPositionToTop` Compose UI test
 - [x] Respect `displayCutout` and API 31+ `RoundedCorner` safe-area insets on main `SmartMirror` grid ([Issue #9](https://github.com/jendit/SmartMirrorAndroid/issues/9)) and add `SmartMirrorSafeInsetsTest`
+- [x] Add custom screen edge padding / overscan setting (uniform & per-edge, persisted in `DataStore`, EN/DE localized) ([Issue #11](https://github.com/jendit/SmartMirrorAndroid/issues/11))
